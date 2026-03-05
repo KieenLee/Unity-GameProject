@@ -70,3 +70,6 @@ public class MenuManager : MonoBehaviour
         homeUI.SetActive(true);
     }
 }
+
+// Test mergeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee 
+// Test 2
