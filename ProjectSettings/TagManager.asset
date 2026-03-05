@@ -41,3 +41,18 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Ground
+    uniqueID: 2956653221
+    locked: 0
+  - name: Object
+    uniqueID: 4157484383
+    locked: 0
+  - name: Player
+    uniqueID: 2990471619
+    locked: 0
+  - name: Top
+    uniqueID: 4002443745
+    locked: 0
+  - name: Cloud
+    uniqueID: 3970848343
+    locked: 0
