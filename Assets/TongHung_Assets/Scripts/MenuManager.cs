@@ -58,7 +58,6 @@ public class MenuManager : MonoBehaviour
     {
         popupSetting.gameObject.SetActive(true);
     }
-
     public void QuitGame()
     {
         Debug.Log("Quit Game button clicked");
@@ -70,7 +69,3 @@ public class MenuManager : MonoBehaviour
         homeUI.SetActive(true);
     }
 }
-
-// Test mergeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee 
-// Test 2
-// Test 3 
