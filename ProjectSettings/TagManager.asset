@@ -42,11 +42,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Abyss
+    uniqueID: 703703859
+    locked: 0
   - name: Ground
     uniqueID: 2956653221
-    locked: 0
-  - name: Mountain
-    uniqueID: 703703859
     locked: 0
   - name: Object
     uniqueID: 4157484383
