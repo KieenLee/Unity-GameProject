@@ -4,14 +4,15 @@
 public class PlayerController : MonoBehaviour
 {
     Rigidbody2D rb;
-    SpriteRenderer sr;            // ← Thêm dòng này
+    SpriteRenderer sr;
     [SerializeField] float moveSpeed = 2f;
+    //[SerializeField] LayerMask groundLayer;
     Vector2 moveInput;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        sr = GetComponent<SpriteRenderer>(); // ← Thêm dòng này
+        sr = GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -33,6 +34,18 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
+        //if (!IsOnGround()) return;
         rb.velocity = moveInput * moveSpeed;
     }
+
+    //bool IsOnGround()
+    //{
+    //    return Physics2D.OverlapCircle(transform.position, 0.1f, groundLayer) != null;
+    //}
+
+    //void OnDrawGizmosSelected()
+    //{
+    //    Gizmos.color = Color.red;
+    //    Gizmos.DrawWireSphere(transform.position, 0.1f);
+    //}
 }
