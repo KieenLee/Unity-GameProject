@@ -6,8 +6,9 @@ TagManager:
   tags:
   - Ground
   - Gate
-  - Ore
-  - Tree
+  - Enemy
+  - Resource
+  - Building
   layers:
   - Default
   - TransparentFX
@@ -19,7 +20,7 @@ TagManager:
   - Ore
   - Tree
   - Building
-  - 
+  - Resource
   - 
   - 
   - 

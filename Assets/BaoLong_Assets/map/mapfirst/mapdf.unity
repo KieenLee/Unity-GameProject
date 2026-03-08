@@ -8592,7 +8592,7 @@ GameObject:
   - component: {fileID: 797502411}
   m_Layer: 0
   m_Name: OreSpawnArea
-  m_TagString: Ore
+  m_TagString: Resource
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16591,6 +16591,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 6633965319346713775, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
+      propertyPath: m_TagString
+      value: Resource
+      objectReference: {fileID: 0}
     - target: {fileID: 6977575323288517899, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
       propertyPath: m_Size.x
       value: 0.8780369
@@ -20305,6 +20309,10 @@ PrefabInstance:
     - target: {fileID: 387351529776089785, guid: 0dda7e15f20555541ae58ad277b49abf, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 387351529776089785, guid: 0dda7e15f20555541ae58ad277b49abf, type: 3}
+      propertyPath: m_TagString
+      value: Resource
       objectReference: {fileID: 0}
     - target: {fileID: 1861134191137618322, guid: 0dda7e15f20555541ae58ad277b49abf, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25310,7 +25318,7 @@ GameObject:
   - component: {fileID: 1790390847}
   m_Layer: 0
   m_Name: TreeSpawner
-  m_TagString: Tree
+  m_TagString: Resource
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
