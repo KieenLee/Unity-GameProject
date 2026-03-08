@@ -1,39 +1,68 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Tilemaps;
+using System.Collections.Generic;
 
 public class TreeSpawner : MonoBehaviour
 {
     public Tilemap groundTilemap;
     public GameObject treePrefab;
 
-    public int treeCount = 30;
+    public int treeCount = 5;
+
+    public LayerMask oreLayer;
+    public float checkRadius = 0.3f;
+
+    private List<Vector3> spawnPositions = new List<Vector3>();
 
     void Start()
     {
+        if (groundTilemap == null)
+        {
+            return;
+        }
+
+        groundTilemap.CompressBounds();
+
+        GetSpawnPositions();
+
         SpawnTrees();
+    }
+
+    void GetSpawnPositions()
+    {
+        BoundsInt bounds = groundTilemap.cellBounds;
+
+        foreach (Vector3Int pos in bounds.allPositionsWithin)
+        {
+            if (groundTilemap.HasTile(pos))
+            {
+                Vector3 worldPos = groundTilemap.GetCellCenterWorld(pos);
+                spawnPositions.Add(worldPos);
+            }
+        }
     }
 
     void SpawnTrees()
     {
-        BoundsInt bounds = groundTilemap.cellBounds;
-
         int spawned = 0;
 
-        while (spawned < treeCount)
+        while (spawned < treeCount && spawnPositions.Count > 0)
         {
-            int x = Random.Range(bounds.xMin, bounds.xMax);
-            int y = Random.Range(bounds.yMin, bounds.yMax);
+            int index = Random.Range(0, spawnPositions.Count);
+            Vector3 pos = spawnPositions[index];
 
-            Vector3Int cell = new Vector3Int(x, y, 0);
+            spawnPositions.RemoveAt(index);
 
-            if (groundTilemap.HasTile(cell))
+            Collider2D hit = Physics2D.OverlapCircle(pos, checkRadius, oreLayer);
+
+            if (hit != null)
             {
-                Vector3 pos = groundTilemap.CellToWorld(cell);
-                pos += new Vector3(0.5f, 0.5f, 0);
-
-                Instantiate(treePrefab, pos, Quaternion.identity);
-                spawned++;
+                continue;
             }
+
+            Instantiate(treePrefab, pos, Quaternion.identity);
+
+            spawned++;
         }
     }
 }

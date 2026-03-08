@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Ground
   - Gate
+  - Ore
+  - Tree
   layers:
   - Default
   - TransparentFX
@@ -14,9 +16,9 @@ TagManager:
   - Water
   - UI
   - Player
-  - 
-  - 
-  - 
+  - Ore
+  - Tree
+  - Building
   - 
   - 
   - 
@@ -70,11 +72,17 @@ TagManager:
   - name: Object
     uniqueID: 4157484383
     locked: 0
-  - name: Player
-    uniqueID: 2990471619
-    locked: 0
   - name: Tree
     uniqueID: 2166907831
+    locked: 0
+  - name: Ore
+    uniqueID: 3905213929
+    locked: 0
+  - name: Building
+    uniqueID: 1370975857
+    locked: 0
+  - name: Player
+    uniqueID: 2990471619
     locked: 0
   - name: UI
     uniqueID: 4285770537

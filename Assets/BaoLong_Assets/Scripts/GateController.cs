@@ -1,9 +1,14 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class GateController : MonoBehaviour
 {
     public GameObject block;
     public GameObject ground;
+    public GameObject bridge;
+
+    public GameObject nextGate; // cổng tiếp theo
+    public GameObject nextTreeSpawner;
+    public GameObject nextOreSpawner;
 
     private bool playerNear = false;
     private bool opened = false;
@@ -23,6 +28,26 @@ public class GateController : MonoBehaviour
 
         opened = true;
 
+        // kích hoạt cổng tiếp theo
+        if (nextGate != null)
+        {
+            nextGate.SetActive(true);
+        }
+        // bật cầu
+        if (bridge != null)
+        {
+            bridge.SetActive(true);
+        }
+        //spawm cây ở đảo sau
+        if (nextTreeSpawner != null)
+        {
+            nextTreeSpawner.SetActive(true);
+        }
+        //spawm khoáng sản ở đảo sau
+        if (nextOreSpawner != null)
+        {
+            nextOreSpawner.SetActive(true);
+        }
         Debug.Log("Gate Opened");
     }
 
