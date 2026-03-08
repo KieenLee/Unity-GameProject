@@ -5638,6 +5638,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   block: {fileID: 1307540326}
   ground: {fileID: 1729385238}
+  bridge: {fileID: 0}
+  nextGate: {fileID: 0}
+  nextTreeSpawner: {fileID: 0}
+  nextOreSpawner: {fileID: 0}
 --- !u!61 &322061432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8552,6 +8556,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   block: {fileID: 1474237008}
   ground: {fileID: 280049120}
+  bridge: {fileID: 0}
+  nextGate: {fileID: 0}
+  nextTreeSpawner: {fileID: 0}
+  nextOreSpawner: {fileID: 0}
 --- !u!61 &800341963
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8742,6 +8750,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   block: {fileID: 896196403}
   ground: {fileID: 558681274}
+  bridge: {fileID: 0}
+  nextGate: {fileID: 0}
+  nextTreeSpawner: {fileID: 0}
+  nextOreSpawner: {fileID: 0}
 --- !u!1 &883940575
 GameObject:
   m_ObjectHideFlags: 0
@@ -18383,6 +18395,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   block: {fileID: 85191403}
   ground: {fileID: 1088064773}
+  bridge: {fileID: 0}
+  nextGate: {fileID: 0}
+  nextTreeSpawner: {fileID: 0}
+  nextOreSpawner: {fileID: 0}
 --- !u!61 &1103786160
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19485,6 +19501,10 @@ MonoBehaviour:
   groundTilemap: {fileID: 309578589}
   treePrefab: {fileID: 387351529776089785, guid: e74792c807ce5c64db446a551a046984, type: 3}
   treeCount: 30
+  oreLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  checkRadius: 0.3
 --- !u!4 &1556012537
 Transform:
   m_ObjectHideFlags: 0
