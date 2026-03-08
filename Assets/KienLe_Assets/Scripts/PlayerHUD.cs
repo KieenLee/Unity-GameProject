@@ -9,6 +9,12 @@ public class PlayerHUD : MonoBehaviour
     [Header("UI Elements")]
     public Slider healthSlider;
     public Slider staminaSlider;
+    public GameObject interactionPrompt; // "Nhấn E để sử dụng"
+
+    void Awake()
+    {
+        if (interactionPrompt != null) interactionPrompt.SetActive(false);
+    }
 
     void Start()
     {
@@ -38,4 +44,11 @@ public class PlayerHUD : MonoBehaviour
             staminaSlider.value = playerStats.currentStamina / playerStats.maxStamina;
         }
     }
+    public void ToggleInteractionPrompt(bool active)
+    {
+        if (interactionPrompt != null)
+        {
+            interactionPrompt.SetActive(active);
+        }
+    } 
 }
