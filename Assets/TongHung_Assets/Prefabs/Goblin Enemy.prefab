@@ -71,8 +71,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 1636307809, guid: e8d8f646712112749be870ff0a8a8b25, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -269,6 +269,14 @@ PrefabInstance:
     - target: {fileID: 83366755488010882, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 131919964522882930, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4054794550462032755, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -9196759
       objectReference: {fileID: 0}
     - target: {fileID: 4888515374502297997, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_Name

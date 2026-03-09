@@ -41,5 +41,6 @@ public class GuardianStatue : Health
     {
         Debug.Log("Shrine Destroyed - Game Over");
         nomalImage.SetActive(false);
+        InGameUiManager.Instance.ShowLose();
     }
 }
