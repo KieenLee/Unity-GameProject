@@ -9036,10 +9036,14 @@ MonoBehaviour:
   block: {fileID: 953365441}
   ground: {fileID: 1205900459}
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   bridge: {fileID: 0}
   nextGate: {fileID: 0}
   nextTreeSpawner: {fileID: 0}
   nextOreSpawner: {fileID: 0}
+=======
+  gateID: 5
+>>>>>>> Stashed changes
 =======
   gateID: 5
 >>>>>>> Stashed changes
@@ -9089,7 +9093,10 @@ BoxCollider2D:
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 --- !u!1 &723554389
 GameObject:
   m_ObjectHideFlags: 0
@@ -9722,6 +9729,9 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 --- !u!1 &797937109
 GameObject:
@@ -9869,11 +9879,14 @@ MonoBehaviour:
   block: {fileID: 2081615894}
   ground: {fileID: 448851292}
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   bridge: {fileID: 0}
   nextGate: {fileID: 0}
   nextTreeSpawner: {fileID: 0}
   nextOreSpawner: {fileID: 0}
 =======
+=======
+>>>>>>> Stashed changes
   gateID: 2
 --- !u!1 &813855131
 GameObject:
@@ -10237,6 +10250,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5819b4cc77ccd3d4da8a7aaef3774f09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 --- !u!1 &862675707
 GameObject:
@@ -10652,10 +10668,14 @@ MonoBehaviour:
   block: {fileID: 249817843}
   ground: {fileID: 1306884648}
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   bridge: {fileID: 0}
   nextGate: {fileID: 0}
   nextTreeSpawner: {fileID: 0}
   nextOreSpawner: {fileID: 0}
+=======
+  gateID: 3
+>>>>>>> Stashed changes
 =======
   gateID: 3
 >>>>>>> Stashed changes
@@ -34335,10 +34355,14 @@ MonoBehaviour:
   block: {fileID: 590495954}
   ground: {fileID: 1040572483}
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   bridge: {fileID: 0}
   nextGate: {fileID: 0}
   nextTreeSpawner: {fileID: 0}
   nextOreSpawner: {fileID: 0}
+=======
+  gateID: 1
+>>>>>>> Stashed changes
 =======
   gateID: 1
 >>>>>>> Stashed changes
@@ -36869,4 +36893,7 @@ SceneRoots:
   - {fileID: 1720007342786117361}
   - {fileID: 915605945}
   - {fileID: 360761295}
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
