@@ -9,7 +9,7 @@ public class EnemyGateChecker : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            EnemyManager.instance.UpdateMaxIsland(id);
+            //EnemyManager.instance.UpdateMaxIsland(id);
         }
     }
 }

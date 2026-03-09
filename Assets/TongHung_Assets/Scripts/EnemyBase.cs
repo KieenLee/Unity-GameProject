@@ -45,7 +45,6 @@ public class EnemyBase : MonoBehaviour
         Transform target = (distanceToPlayer <= aggroRange) ? player : guardian.transform;
 
         float distanceToTarget = Vector2.Distance(transform.position, target.position);
-        Debug.Log("Distance to Target: " + distanceToTarget);
 
         if (distanceToTarget > attackRange && !(target == guardian.transform && distanceToTarget < 1f))
         {
@@ -77,7 +76,7 @@ public class EnemyBase : MonoBehaviour
         if (Time.time - lastAttackTime >= attackCooldown)
         {
             animator.SetTrigger("attack");
-
+            AudioManager.Instance.PlayEnemyAttack();
             Health hp = target.GetComponent<Health>();
             if (hp != null)
             {

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 2cda990e2423bbf4892e6590ba056729
+    path: Assets/TongHung_Assets/Scene/Scene Menu.unity
+    guid: 00ad305bec54819459e45ced49cc855e
+  - enabled: 1
+    path: Assets/Scenes/MainWorld.unity
+    guid: 3b270da360161de429cc1f5ec3da0ac9
   m_configObjects: {}

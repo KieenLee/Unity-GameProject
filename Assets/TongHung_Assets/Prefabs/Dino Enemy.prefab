@@ -96,7 +96,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: -9196759
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &8657470049461911855
@@ -225,8 +225,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 1960361320, guid: 0bdd2c44260f5ac459a6306fb006866d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -556,6 +556,7 @@ MonoBehaviour:
   attackCooldown: 1
   healthBar: {fileID: 1742836899262086526}
   animator: {fileID: 1436531236971344897}
+  guardian: {fileID: 0}
 --- !u!195 &7545282920033008977
 NavMeshAgent:
   m_ObjectHideFlags: 0

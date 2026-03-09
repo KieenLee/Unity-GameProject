@@ -21,32 +21,30 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private List<listSpawn> spawnPointsOfIslands;
     [SerializeField] private List<int> delayBetweenSpawns = new List<int> { 0, 20, 15, 10, 5 };
     [SerializeField] private float intervalTime = 1f;
+
+    [SerializeField] private int maxIdIsland = 0;
     
-    private int maxIdIsland = 0;
-    
-    public void UpdateMaxIsland(int currentIslandId)
+    public void UpdateMaxIsland()
     {
-        if (currentIslandId > maxIdIsland)
-        {
-            maxIdIsland = currentIslandId;
-        }
+        maxIdIsland++;
     }
 
     private IEnumerator Start()
     {
         while (true)
         {
-            if (maxIdIsland != 0)
+            yield return new WaitForSeconds(delayBetweenSpawns[maxIdIsland==-1 ? 0 : maxIdIsland]);
+            if (maxIdIsland != -1)
             {
                 Debug.Log("Spawning enemies on islands 1 to " + maxIdIsland);
                 
                 // Spawn trên tất cả các đảo từ 1 đến maxIdIsland
-                for (int islandId = 1; islandId <= maxIdIsland; islandId++)
+                for (int islandId = 1; islandId <= maxIdIsland+1; islandId++)
                 {
                     int spawnAmount = Random.Range(1,3);
                     for (int i = 0; i < spawnAmount; i++)
                     {
-                        EnemyBase enemyPrefab = enemyPrefabs[Random.Range(0, maxIdIsland)];
+                        EnemyBase enemyPrefab = enemyPrefabs[Random.Range(0, maxIdIsland+1)];
                         int spawnPointIndex = Random.Range(0, spawnPointsOfIslands[islandId].spawnPoints.Count);
                         Vector3 spawnPos = spawnPointsOfIslands[islandId].spawnPoints[spawnPointIndex].position;
 
@@ -58,8 +56,6 @@ public class EnemyManager : MonoBehaviour
                     }
                 }
             }
-
-            yield return new WaitForSeconds(delayBetweenSpawns[maxIdIsland]);
         }
     }
 }
