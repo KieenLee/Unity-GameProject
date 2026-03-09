@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2731644766497908298}
   - component: {fileID: 2852094027476060771}
   - component: {fileID: 5634545112354687127}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: GroundTracker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.006, y: -0.42, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1861134191137618322}
@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 1861134191137618322}
   - component: {fileID: 2504654604964873012}
   - component: {fileID: 4702488085734460138}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tree
   m_TagString: Tree
   m_Icon: {fileID: 0}
@@ -224,7 +224,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.000121831894, y: -0.42205453}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -235,5 +235,5 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.875, y: 1.34375}
+  m_Size: {x: 0.3266282, y: 0.24554205}
   m_EdgeRadius: 0
