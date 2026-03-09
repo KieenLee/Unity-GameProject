@@ -19,10 +19,13 @@ public class PlayerStats : MonoBehaviour
     [Header("States")]
     public bool isExhausted = false;
 
+    private const string PLAYER_HP_KEY = "PlayerHP";
+    private const string PLAYER_STAMINA_KEY = "PlayerStamina";
+    private const string GAME_SAVED_KEY = "GameSaved";
+
     void Start()
     {
-        currentHP = maxHP;
-        currentStamina = maxStamina;
+        LoadPlayerStats();
     }
 
     void Update()
@@ -85,7 +88,7 @@ public class PlayerStats : MonoBehaviour
     void Die()
     {
         Debug.Log("Player has died!");
-        // Add death transition or respawn logic here
+        InGameUiManager.Instance.ShowLose();
     }
 
     public void AddHP(float amount)
@@ -96,5 +99,43 @@ public class PlayerStats : MonoBehaviour
     public void AddStamina(float amount)
     {
         currentStamina = Mathf.Min(currentStamina + amount, maxStamina);
+    }
+
+    void LoadPlayerStats()
+    {
+        if (PlayerPrefs.HasKey(PLAYER_HP_KEY) && PlayerPrefs.HasKey(PLAYER_STAMINA_KEY))
+        {
+            currentHP = PlayerPrefs.GetFloat(PLAYER_HP_KEY);
+            currentStamina = PlayerPrefs.GetFloat(PLAYER_STAMINA_KEY);
+            Debug.Log("Player stats loaded - HP: " + currentHP + ", Stamina: " + currentStamina);
+        }
+        else
+        {
+            currentHP = maxHP;
+            currentStamina = maxStamina;
+            Debug.Log("No saved stats found, using max values");
+        }
+    }
+
+    public void SavePlayerStats()
+    {
+        PlayerPrefs.SetFloat(PLAYER_HP_KEY, currentHP);
+        PlayerPrefs.SetFloat(PLAYER_STAMINA_KEY, currentStamina);
+        PlayerPrefs.SetInt(GAME_SAVED_KEY, 1);
+        PlayerPrefs.Save();
+        Debug.Log("Player stats saved - HP: " + currentHP + ", Stamina: " + currentStamina);
+    }
+
+    void OnApplicationQuit()
+    {
+        SavePlayerStats();
+    }
+
+    void OnApplicationPause(bool pauseStatus)
+    {
+        if (pauseStatus)
+        {
+            SavePlayerStats();
+        }
     }
 }
