@@ -8,14 +8,27 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float sprintSpeed = 10f;
     Vector2 moveInput;
-    
+
     PlayerStats stats;
+
+    private const string PLAYER_POS_X_KEY = "PlayerPosX";
+    private const string PLAYER_POS_Y_KEY = "PlayerPosY";
+    private const string GAME_SAVED_KEY = "GameSaved";
+
+    private Vector3 startPosition;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         stats = GetComponent<PlayerStats>();
+
+        startPosition = transform.position;
+    }
+
+    void Start()
+    {
+        LoadPlayerPosition();
     }
 
     void Update()
@@ -59,5 +72,42 @@ public class PlayerController : MonoBehaviour
         }
 
         rb.velocity = moveInput * currentSpeed;
+    }
+
+    void LoadPlayerPosition()
+    {
+        if (PlayerPrefs.HasKey(PLAYER_POS_X_KEY) && PlayerPrefs.HasKey(PLAYER_POS_Y_KEY))
+        {
+            float savedX = PlayerPrefs.GetFloat(PLAYER_POS_X_KEY);
+            float savedY = PlayerPrefs.GetFloat(PLAYER_POS_Y_KEY);
+            transform.position = new Vector3(savedX, savedY, transform.position.z);
+            Debug.Log("Player position loaded: " + transform.position);
+        }
+        else
+        {
+            Debug.Log("No saved position found, using start position");
+        }
+    }
+
+    public void SavePlayerPosition()
+    {
+        PlayerPrefs.SetFloat(PLAYER_POS_X_KEY, transform.position.x);
+        PlayerPrefs.SetFloat(PLAYER_POS_Y_KEY, transform.position.y);
+        PlayerPrefs.SetInt(GAME_SAVED_KEY, 1);
+        PlayerPrefs.Save();
+        Debug.Log("Player position saved: " + transform.position);
+    }
+
+    void OnApplicationQuit()
+    {
+        SavePlayerPosition();
+    }
+
+    void OnApplicationPause(bool pauseStatus)
+    {
+        if (pauseStatus)
+        {
+            SavePlayerPosition();
+        }
     }
 }
