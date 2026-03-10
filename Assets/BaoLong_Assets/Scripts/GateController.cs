@@ -12,8 +12,8 @@ public class GateController : MonoBehaviour
     public int gateID = 0;
 
     public GameObject nextGate;
-    public GameObject nextTreeSpawner;
-    public GameObject nextOreSpawner;
+    public GameObject nextSpawner;
+    
 
     private bool playerNear = false;
     private bool opened = false;
@@ -35,11 +35,8 @@ public class GateController : MonoBehaviour
             if (nextGate != null)
                 nextGate.SetActive(true);
 
-            if (nextTreeSpawner != null)
-                nextTreeSpawner.SetActive(true);
-
-            if (nextOreSpawner != null)
-                nextOreSpawner.SetActive(true);
+            if (nextSpawner != null)
+                nextSpawner.SetActive(true);
 
             opened = true;
 
@@ -75,11 +72,9 @@ public class GateController : MonoBehaviour
         if (abysszone != null)
             abysszone.SetActive(true);
 
-        if (nextTreeSpawner != null)
-            nextTreeSpawner.SetActive(true);
+        if (nextSpawner != null)
+            nextSpawner.SetActive(true);
 
-        if (nextOreSpawner != null)
-            nextOreSpawner.SetActive(true);
 
         opened = true;
 
