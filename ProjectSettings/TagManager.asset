@@ -58,14 +58,14 @@ TagManager:
   - name: Block5
     uniqueID: 3516614399
     locked: 0
+  - name: Ground
+    uniqueID: 2956653221
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
   - name: Abyss
     uniqueID: 703703859
-    locked: 0
-  - name: Ground
-    uniqueID: 2956653221
     locked: 0
   - name: Door
     uniqueID: 1365717825
