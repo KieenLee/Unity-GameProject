@@ -4,13 +4,5 @@
         "currentHealth": 100,
         "maxHealth": 100
     },
-    "treasures": [
-        {
-            "id": 0,
-            "isActive": false,
-            "posX": 0.0,
-            "posY": 0.0,
-            "isShowingPhase": false
-        }
-    ]
+    "treasures": []
 }
