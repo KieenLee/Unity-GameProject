@@ -6,7 +6,8 @@ public class GuardianStatue : Health
 {
     public static GuardianStatue Instance;
     public HealthBar healthBar;
-    public GameObject nomalImage;   
+    public GameObject nomalImage;
+   
     private void Awake()
     {
         if (Instance == null)
@@ -18,25 +19,30 @@ public class GuardianStatue : Health
             Destroy(gameObject);
         }
     }
+
     protected override void Start()
     {
         base.Start();
         healthBar.Init(maxHP);
+        healthBar.UpdateHealthSlider(currentHealth);
     }
+
     public override void TakeDamage(int damage)
     {
-        currentHP -= damage;
-        healthBar.UpdateHealthSlider(currentHP);
-        if (currentHP <= 0)
+        currentHealth -= damage;
+        healthBar.UpdateHealthSlider(currentHealth);
+        if (currentHealth <= 0)
         {
             Die();
         }
     }
+
     [ContextMenu("Take Damage")]
     public void testTakeDame()
     {
         TakeDamage(10);
     }
+
     protected override void Die()
     {
         Debug.Log("Shrine Destroyed - Game Over");
