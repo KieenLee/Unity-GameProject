@@ -5,6 +5,8 @@ public class GateController : MonoBehaviour
     public GameObject block;
     public GameObject ground;
     public GameObject bridge;
+    public GameObject abyss;
+    public GameObject abysszone;
 
     [Tooltip("Unique ID for each gate (e.g., 1, 2, 3...)")]
     public int gateID = 0;
@@ -66,6 +68,12 @@ public class GateController : MonoBehaviour
 
         if (nextGate != null)
             nextGate.SetActive(true);
+
+        if (abyss != null)
+            abyss.SetActive(false);
+
+        if (abysszone != null)
+            abysszone.SetActive(true);
 
         if (nextTreeSpawner != null)
             nextTreeSpawner.SetActive(true);
