@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro; // Nếu bạn dùng TextMeshPro
+using TMPro;
+using UnityEngine.EventSystems;
 
-public class InventorySlot : MonoBehaviour
+public class InventorySlot : MonoBehaviour, IPointerClickHandler
 {
     public Image iconImage;
     
@@ -10,8 +11,12 @@ public class InventorySlot : MonoBehaviour
     public Text amountText;           // Cho UI Text (Legacy)
     public TMP_Text amountTextTMP;    // Cho TextMeshPro
 
-    public void SetItem(Sprite icon, int amount)
+    private string currentItemName;
+
+    public void SetItem(string itemName, Sprite icon, int amount)
     {
+        currentItemName = itemName;
+        
         if (iconImage != null)
         {
             iconImage.sprite = icon;
@@ -35,8 +40,22 @@ public class InventorySlot : MonoBehaviour
         }
     }
 
+    public void OnSlotClicked()
+    {
+        if (!string.IsNullOrEmpty(currentItemName))
+        {
+            InventoryManager.Instance.UseItem(currentItemName);
+        }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        OnSlotClicked();
+    }
+
     public void Clear()
     {
+        currentItemName = null;
         if (iconImage != null) iconImage.enabled = false;
         if (amountText != null) amountText.enabled = false;
         if (amountTextTMP != null) amountTextTMP.enabled = false;

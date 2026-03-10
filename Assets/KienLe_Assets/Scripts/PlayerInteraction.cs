@@ -79,8 +79,8 @@ public class PlayerInteraction : MonoBehaviour
             playerHUD.ToggleInteractionPrompt(true);
         }
 
-        // 5. Kiểm tra ResourceNode (Layer 7, 8)
-        if (obj.layer == 7 || obj.layer == 8)
+        // 5. Kiểm tra ResourceNode (Layer 7, 8, 10)
+        if (obj.layer == 7 || obj.layer == 8 || obj.layer == 10)
         {
             currentResourceNode = obj.GetComponentInParent<ResourceNode>();
             if (currentResourceNode != null)
@@ -128,8 +128,8 @@ public class PlayerInteraction : MonoBehaviour
         // 2. Detect click for Attack/Mining
         if (Input.GetMouseButtonDown(0))
         {
-            // If we have a target and it's interactable
-            if (currentTarget != null && (currentTarget.layer == 7 || currentTarget.layer == 8))
+            // If we have a target and it's interactable (Layer 7, 8, 10)
+            if (currentTarget != null && (currentTarget.layer == 7 || currentTarget.layer == 8 || currentTarget.layer == 10))
             {
                 if (currentResourceNode != null)
                 {

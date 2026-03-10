@@ -66,6 +66,39 @@ public class InventoryManager : MonoBehaviour
         return 0;
     }
 
+    public void RemoveResource(string name, int amount)
+    {
+        if (resources.ContainsKey(name))
+        {
+            resources[name] -= amount;
+            if (resources[name] <= 0)
+            {
+                resources.Remove(name);
+            }
+            onInventoryChanged?.Invoke();
+        }
+    }
+
+    public void UseItem(string name)
+    {
+        if (GetResourceAmount(name) <= 0) return;
+
+        if (name == "BeeTroot")
+        {
+            PlayerStats stats = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerStats>();
+            if (stats != null)
+            {
+                stats.AddStamina(10f);
+                RemoveResource(name, 1);
+                Debug.Log("Used BeeTroot: +10 Stamina");
+            }
+        }
+        else
+        {
+            Debug.Log($"Item {name} is not usable.");
+        }
+    }
+
     public Dictionary<string, int> GetAllResources()
     {
         return new Dictionary<string, int>(resources);

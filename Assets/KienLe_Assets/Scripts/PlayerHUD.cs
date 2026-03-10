@@ -108,7 +108,7 @@ public class PlayerHUD : MonoBehaviour
             if (slot != null)
             {
                 Sprite icon = InventoryManager.Instance.GetItemIcon(pair.Key);
-                slot.SetItem(icon, pair.Value);
+                slot.SetItem(pair.Key, icon, pair.Value);
                 spawnedSlots.Add(slot);
             }
         }
