@@ -3,20 +3,26 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Ground
+  - Gate
+  - Enemy
+  - Resource
+  - Building
+  - Tree
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Ore
+  - Tree
+  - Building
+  - Resource
+  - Enemy
   - 
   - 
   - 
@@ -38,6 +44,48 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Block
+    uniqueID: 2620007747
+    locked: 0
+  - name: Block2
+    uniqueID: 2173714459
+    locked: 0
+  - name: Block3
+    uniqueID: 3970848343
+    locked: 0
+  - name: Block4
+    uniqueID: 4002443745
+    locked: 0
+  - name: Block5
+    uniqueID: 3516614399
+    locked: 0
+  - name: Ground
+    uniqueID: 2956653221
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Abyss
+    uniqueID: 703703859
+    locked: 0
+  - name: Door
+    uniqueID: 1365717825
+    locked: 0
+  - name: Object
+    uniqueID: 4157484383
+    locked: 0
+  - name: Tree
+    uniqueID: 2166907831
+    locked: 0
+  - name: Ore
+    uniqueID: 2806174375
+    locked: 0
+  - name: Building
+    uniqueID: 4272380021
+    locked: 0
+  - name: Player
+    uniqueID: 2990471619
+    locked: 0
+  - name: UI
+    uniqueID: 4285770537
     locked: 0
