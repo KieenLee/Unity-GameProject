@@ -8,12 +8,18 @@ public class BuildButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public GameObject woodRow;
     public GameObject stoneRow;
+    public GameObject plankRow;
+    public GameObject coalRow;
 
     public TextMeshProUGUI woodText;
     public TextMeshProUGUI stoneText;
+    public TextMeshProUGUI plankText;
+    public TextMeshProUGUI coalText;
 
     public int woodCost;
     public int stoneCost;
+    public int plankCost;
+    public int coalCost;
 
     public BuildSystem buildSystem;
 
@@ -45,12 +51,17 @@ public class BuildButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
                 {
                     // Convert button's world position to panel parent's local space
                     Vector3 localButtonPos = parentRect.InverseTransformPoint(buttonRect.position);
-                    // Adjust by -200 local units (Button width 250/2 + Panel width 120/2 + 15 padding)
-                    panelRect.localPosition = localButtonPos + new Vector3(-200f, 0f, 0f);
+                    
+                    // Dynamically calculate offset so panel sits purely to the left of the button
+                    float buttonWidth = buttonRect.rect.width;
+                    float panelWidth = panelRect.rect.width;
+                    float xOffset = -(buttonWidth * buttonRect.pivot.x + panelWidth * (1f - panelRect.pivot.x) + 15f);
+                    
+                    panelRect.localPosition = localButtonPos + new Vector3(xOffset, 0f, 0f);
                 }
                 else
                 {
-                    panelRect.position = buttonRect.position + new Vector3(-200f, 0f, 0f);
+                    panelRect.position = buttonRect.position + new Vector3(-250f, 0f, 0f);
                 }
             }
         }
@@ -100,6 +111,42 @@ public class BuildButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         else
         {
             if (stoneRow != null) stoneRow.SetActive(false);
+        }
+
+        // PLANK
+        if (plankCost > 0)
+        {
+            if (plankRow != null) plankRow.SetActive(true);
+
+            if (plankText != null)
+            {
+                int current = buildSystem.plank;
+
+                plankText.text = current + " / " + plankCost;
+                plankText.color = current >= plankCost ? Color.white : Color.red;
+            }
+        }
+        else
+        {
+            if (plankRow != null) plankRow.SetActive(false);
+        }
+
+        // COAL
+        if (coalCost > 0)
+        {
+            if (coalRow != null) coalRow.SetActive(true);
+
+            if (coalText != null)
+            {
+                int current = buildSystem.coal;
+
+                coalText.text = current + " / " + coalCost;
+                coalText.color = current >= coalCost ? Color.white : Color.red;
+            }
+        }
+        else
+        {
+            if (coalRow != null) coalRow.SetActive(false);
         }
     }
 }

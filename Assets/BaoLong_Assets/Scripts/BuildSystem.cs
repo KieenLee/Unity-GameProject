@@ -7,6 +7,8 @@ public class BuildSystem : MonoBehaviour
 {
     public GameObject housePrefab;
     public GameObject furnacePrefab;
+    public GameObject turretPrefab;
+    public GameObject goldForgePrefab;
 
     public GameObject buildMenuPanel;
 
@@ -27,10 +29,14 @@ public class BuildSystem : MonoBehaviour
     // ===== Resources =====
     public int wood = 20;
     public int stone = 20;
+    public int plank = 0;
+    public int coal = 0;
 
     // ===== Cost =====
     int woodCost;
     int stoneCost;
+    int plankCost;
+    int coalCost;
 
     void Update()
     {
@@ -103,6 +109,8 @@ public class BuildSystem : MonoBehaviour
 
         woodCost = 10;
         stoneCost = 0;
+        plankCost = 0;
+        coalCost = 0;
     }
 
     public void SelectFurnace()
@@ -111,6 +119,28 @@ public class BuildSystem : MonoBehaviour
 
         woodCost = 0;
         stoneCost = 10;
+        plankCost = 0;
+        coalCost = 0;
+    }
+
+    public void SelectTurret()
+    {
+        StartBuild(turretPrefab);
+
+        woodCost = 10;
+        stoneCost = 5;
+        plankCost = 5;
+        coalCost = 0;
+    }
+
+    public void SelectGoldForge()
+    {
+        StartBuild(goldForgePrefab);
+
+        woodCost = 0;
+        stoneCost = 10;
+        plankCost = 10;
+        coalCost = 10;
     }
 
     void StartBuild(GameObject prefab)
@@ -133,6 +163,8 @@ public class BuildSystem : MonoBehaviour
     {
         if (wood < woodCost) return false;
         if (stone < stoneCost) return false;
+        if (plank < plankCost) return false;
+        if (coal < coalCost) return false;
 
         return true;
     }
@@ -141,6 +173,8 @@ public class BuildSystem : MonoBehaviour
     {
         wood -= woodCost;
         stone -= stoneCost;
+        plank -= plankCost;
+        coal -= coalCost;
     }
 
     void CancelBuild()
@@ -181,7 +215,7 @@ public class BuildSystem : MonoBehaviour
         }
     }
 
-    void ShowCost(string name, int wood, int stone)
+    void ShowCost(string name, int wood, int stone, int plank, int coal)
     {
         if (buildCostPanel != null)
             buildCostPanel.SetActive(true);
@@ -192,7 +226,13 @@ public class BuildSystem : MonoBehaviour
             text += "Wood : " + wood + "\n";
 
         if (stone > 0)
-            text += "Stone : " + stone;
+            text += "Stone : " + stone + "\n";
+            
+        if (plank > 0)
+            text += "Plank : " + plank + "\n";
+            
+        if (coal > 0)
+            text += "Coal : " + coal;
 
         buildCostText.text = text;
     }
@@ -210,5 +250,15 @@ public class BuildSystem : MonoBehaviour
     public bool HasStone(int amount)
     {
         return stone >= amount;
+    }
+
+    public bool HasPlank(int amount)
+    {
+        return plank >= amount;
+    }
+
+    public bool HasCoal(int amount)
+    {
+        return coal >= amount;
     }
 }
