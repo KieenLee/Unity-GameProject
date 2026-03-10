@@ -15,27 +15,42 @@ public class WinManager : MonoBehaviour
         Time.timeScale = 1;
     }
     
-    // Restart game - xóa toàn b? save data
     public void Restart()
     {
         Debug.Log("Restart button clicked - Clearing all save data");
         
-        // Xóa toàn b? PlayerPrefs ð? restart game t? ð?u
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
         
-        // Load l?i scene hi?n t?i
+        DeleteSaveFile();
+        
+        Time.timeScale = 1;
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+    }
+    
+    private void DeleteSaveFile()
+    {
+#if UNITY_EDITOR
+        string savePath = System.IO.Path.Combine(Application.dataPath, "TongHung_Assets", "gamesave.json");
+#else
+        string savePath = System.IO.Path.Combine(Application.persistentDataPath, "gamesave.json");
+#endif
+        if (System.IO.File.Exists(savePath))
+        {
+            System.IO.File.Delete(savePath);
+            Debug.Log("Save file deleted: " + savePath);
+        }
     }
     
     public void Home()
     {
         Debug.Log("Home button clicked");
-        SavePlayerData();
+        SaveAllData();
+        Time.timeScale = 1;
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
     
-    void SavePlayerData()
+    void SaveAllData()
     {
         PlayerController player = FindObjectOfType<PlayerController>();
         if (player != null)
@@ -47,6 +62,11 @@ public class WinManager : MonoBehaviour
         if (stats != null)
         {
             stats.SavePlayerStats();
+        }
+
+        if (SaveSystem.Instance != null)
+        {
+            SaveSystem.Instance.SaveGame();
         }
     }
 }

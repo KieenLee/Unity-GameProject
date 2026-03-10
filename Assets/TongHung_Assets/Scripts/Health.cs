@@ -3,18 +3,23 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     [SerializeField] protected int maxHP = 100;
-    protected int currentHP;
+    protected int currentHealth;
+    
+    [HideInInspector] public bool isLoadedFromSave = false;
 
     protected virtual void Start()
     {
-        currentHP = maxHP;
+        if (!isLoadedFromSave)
+        {
+            currentHealth = maxHP;
+        }
     }
 
     public virtual void TakeDamage(int damage)
     {
-        currentHP -= damage;
+        currentHealth -= damage;
 
-        if (currentHP <= 0)
+        if (currentHealth <= 0)
         {
             Die();
         }
@@ -27,6 +32,18 @@ public class Health : MonoBehaviour
 
     public int GetCurrentHP()
     {
-        return currentHP;
+        return currentHealth;
+    }
+
+    public int GetMaxHP()
+    {
+        return maxHP;
+    }
+
+    public void SetHealthValues(int current, int max)
+    {
+        isLoadedFromSave = true;
+        maxHP = max;
+        currentHealth = current;
     }
 }

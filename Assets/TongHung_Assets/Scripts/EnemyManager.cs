@@ -29,6 +29,18 @@ public class EnemyManager : MonoBehaviour
         maxIdIsland++;
     }
 
+    public EnemyBase GetPrefabByName(string name)
+    {
+        foreach (var prefab in enemyPrefabs)
+        {
+            if (prefab.name == name)
+            {
+                return prefab;
+            }
+        }
+        return null;
+    }
+
     private IEnumerator Start()
     {
         while (true)

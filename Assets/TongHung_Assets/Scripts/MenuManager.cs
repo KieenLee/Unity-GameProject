@@ -37,20 +37,17 @@ public class MenuManager : MonoBehaviour
         CheckSaveGame();
     }
     
-    // Ki?m tra xem có save game không ð? hi?n th? nút phù h?p
     private void CheckSaveGame()
     {
         bool hasSaveGame = PlayerPrefs.GetInt(GAME_SAVED_KEY, 0) == 1;
         
         if (hasSaveGame)
         {
-            // Ð? chõi r?i -> hi?n th? c? 2 nút New Game và Continue
             newGameBtn.SetActive(true);
             continueBtn.SetActive(true);
         }
         else
         {
-            // Chýa chõi bao gi? -> ch? hi?n th? New Game
             newGameBtn.SetActive(true);
             continueBtn.SetActive(false);
         }
@@ -80,29 +77,38 @@ public class MenuManager : MonoBehaviour
         AudioManager.Instance.SetStatusEffect(effectStatus);
     }
     
-    // Chõi game m?i - xóa toàn b? save c?
     public void NewGame()
     {
         Debug.Log("New Game button clicked - Clearing all save data");
         
-        // Xóa toàn b? PlayerPrefs ð? b?t ð?u game m?i
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
         
-        // Load vào scene game
+        DeleteSaveFile();
+        
         UnityEngine.SceneManagement.SceneManager.LoadScene(1);
     }
     
-    // Ti?p t?c game - gi? nguyên save
+    private void DeleteSaveFile()
+    {
+#if UNITY_EDITOR
+        string savePath = System.IO.Path.Combine(Application.dataPath, "TongHung_Assets", "gamesave.json");
+#else
+        string savePath = System.IO.Path.Combine(Application.persistentDataPath, "gamesave.json");
+#endif
+        if (System.IO.File.Exists(savePath))
+        {
+            System.IO.File.Delete(savePath);
+            Debug.Log("Save file deleted: " + savePath);
+        }
+    }
+    
     public void ContinueGame()
     {
         Debug.Log("Continue Game button clicked");
-        
-        // Load vào scene game v?i save hi?n t?i
         UnityEngine.SceneManagement.SceneManager.LoadScene(1);
     }
     
-    // Ð? týõng thích ngý?c v?i code c?
     public void PlayGame()
     {
         Debug.Log("Play Game button clicked");
@@ -122,7 +128,10 @@ public class MenuManager : MonoBehaviour
     public void QuitGame()
     {
         Debug.Log("Quit Game button clicked");
+#if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 }
