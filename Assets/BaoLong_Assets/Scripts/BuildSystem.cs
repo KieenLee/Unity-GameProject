@@ -1,6 +1,7 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
+using TMPro;
 
 public class BuildSystem : MonoBehaviour
 {
@@ -17,9 +18,25 @@ public class BuildSystem : MonoBehaviour
 
     public GameObject trackingPrefab;
 
+    // ===== UI =====
+    public GameObject buildCostPanel;
+    public TextMeshProUGUI buildCostText;
+
     private GameObject buildingToBuild;
     private GameObject previewObject;
     private GameObject trackingObject;
+
+    // ===== Resources =====
+    public int wood = 20;
+    public int stone = 20;
+    public int plank = 0;
+    public int coal = 0;
+
+    // ===== Cost =====
+    int woodCost;
+    int stoneCost;
+    int plankCost;
+    int coalCost;
 
     void Update()
     {
@@ -42,20 +59,19 @@ public class BuildSystem : MonoBehaviour
         previewObject.transform.position = mousePos;
 
         if (trackingObject != null)
-        {
             trackingObject.transform.position = mousePos;
-        }
 
         bool blocked = Physics2D.OverlapCircle(mousePos, 0.4f, obstacleLayers);
-
         bool hasGround = IsOnGround(mousePos);
 
-        bool canBuild = !blocked && hasGround;
+        bool canBuild = !blocked && hasGround && HasEnoughResources();
 
         SetPreviewColor(canBuild);
 
         if (Input.GetMouseButtonDown(0) && canBuild && !EventSystem.current.IsPointerOverGameObject())
         {
+            SpendResources();
+
             Instantiate(buildingToBuild, mousePos, Quaternion.identity);
 
             Destroy(previewObject);
@@ -64,6 +80,8 @@ public class BuildSystem : MonoBehaviour
             previewObject = null;
             trackingObject = null;
             buildingToBuild = null;
+
+            HideCost();
         }
 
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -88,20 +106,41 @@ public class BuildSystem : MonoBehaviour
     public void SelectHouse()
     {
         StartBuild(housePrefab);
+
+        woodCost = 10;
+        stoneCost = 0;
+        plankCost = 0;
+        coalCost = 0;
     }
 
     public void SelectFurnace()
     {
         StartBuild(furnacePrefab);
+
+        woodCost = 0;
+        stoneCost = 10;
+        plankCost = 0;
+        coalCost = 0;
     }
 
     public void SelectTurret()
     {
         StartBuild(turretPrefab);
+
+        woodCost = 10;
+        stoneCost = 5;
+        plankCost = 5;
+        coalCost = 0;
     }
+
     public void SelectGoldForge()
     {
         StartBuild(goldForgePrefab);
+
+        woodCost = 0;
+        stoneCost = 10;
+        plankCost = 10;
+        coalCost = 10;
     }
 
     void StartBuild(GameObject prefab)
@@ -116,6 +155,26 @@ public class BuildSystem : MonoBehaviour
 
         if (trackingObject != null)
             Destroy(trackingObject);
+
+        HideCost();
+    }
+
+    bool HasEnoughResources()
+    {
+        if (wood < woodCost) return false;
+        if (stone < stoneCost) return false;
+        if (plank < plankCost) return false;
+        if (coal < coalCost) return false;
+
+        return true;
+    }
+
+    void SpendResources()
+    {
+        wood -= woodCost;
+        stone -= stoneCost;
+        plank -= plankCost;
+        coal -= coalCost;
     }
 
     void CancelBuild()
@@ -130,6 +189,8 @@ public class BuildSystem : MonoBehaviour
 
         if (buildMenuPanel != null)
             buildMenuPanel.SetActive(true);
+
+        HideCost();
     }
 
     void SetPreview(GameObject obj)
@@ -141,6 +202,8 @@ public class BuildSystem : MonoBehaviour
 
     void SetPreviewColor(bool canBuild)
     {
+        if (previewObject == null) return;
+
         SpriteRenderer sr = previewObject.GetComponent<SpriteRenderer>();
 
         if (sr != null)
@@ -150,5 +213,52 @@ public class BuildSystem : MonoBehaviour
             else
                 sr.color = new Color(1, 0, 0, 0.5f);
         }
+    }
+
+    void ShowCost(string name, int wood, int stone, int plank, int coal)
+    {
+        if (buildCostPanel != null)
+            buildCostPanel.SetActive(true);
+
+        string text = name + "\n";
+
+        if (wood > 0)
+            text += "Wood : " + wood + "\n";
+
+        if (stone > 0)
+            text += "Stone : " + stone + "\n";
+            
+        if (plank > 0)
+            text += "Plank : " + plank + "\n";
+            
+        if (coal > 0)
+            text += "Coal : " + coal;
+
+        buildCostText.text = text;
+    }
+
+    void HideCost()
+    {
+        if (buildCostPanel != null)
+            buildCostPanel.SetActive(false);
+    }
+    public bool HasWood(int amount)
+    {
+        return wood >= amount;
+    }
+
+    public bool HasStone(int amount)
+    {
+        return stone >= amount;
+    }
+
+    public bool HasPlank(int amount)
+    {
+        return plank >= amount;
+    }
+
+    public bool HasCoal(int amount)
+    {
+        return coal >= amount;
     }
 }
