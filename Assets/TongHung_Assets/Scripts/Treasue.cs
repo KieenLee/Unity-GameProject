@@ -1,4 +1,4 @@
-using JetBrains.Annotations;
+﻿using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -73,21 +73,36 @@ public class Treasue : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            openTreasue.SetActive(true); 
-            closeTreasue.SetActive(false);
-            AudioManager.Instance.PlayTreasureSound();
+            // --- THÊM: Tìm script PlayerStats của người chơi ---
+            PlayerStats stats = collision.GetComponent<PlayerStats>();
+            if (stats == null) stats = collision.GetComponentInParent<PlayerStats>();
 
-            int value =  Random.Range(1, 3);
-            switch(value)
+            if (stats != null) // Nếu tìm thấy người chơi thì mới làm tiếp
             {
-                case 1:
-                    uiCollectHp.SetActive(true);
-                    break;
-                case 2:
-                    uiCollectDame.SetActive(true);
-                    break;
+                openTreasue.SetActive(true);
+                closeTreasue.SetActive(false);
+                AudioManager.Instance.PlayTreasureSound();
+
+                int value = Random.Range(1, 3);
+                switch (value)
+                {
+                    case 1:
+                        uiCollectHp.SetActive(true);
+                        // --- THÊM: Gọi hàm hồi máu (tối đa 100) ---
+                        stats.AddHP(10);
+                        UnityEngine.Debug.Log("Đã hồi 10 HP!");
+                        break;
+
+                    case 2:
+                        uiCollectDame.SetActive(true);
+                        // --- THÊM: Gọi Coroutine tăng Dame trong 5 giây ---
+                        // Lưu ý: Bạn phải thêm hàm BuffDamage vào PlayerStats mới gọi được dòng này
+                        StartCoroutine(stats.BuffDamage(10, 5f));
+                        UnityEngine.Debug.Log("Đã tăng 10 Dame trong 5 giây!");
+                        break;
+                }
+                StartCoroutine(OffUICollect());
             }
-            StartCoroutine(OffUICollect());
         }
     }
 

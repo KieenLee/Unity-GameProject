@@ -1,8 +1,24 @@
 {
-    "enemies": [],
+    "enemies": [
+        {
+            "prefabName": "Skeleton Enemy",
+            "posX": 22.93280601501465,
+            "posY": 0.8501548171043396,
+            "currentHealth": 80,
+            "maxHealth": 80
+        }
+    ],
     "guardian": {
         "currentHealth": 100,
         "maxHealth": 100
     },
-    "treasures": []
+    "treasures": [
+        {
+            "id": 1,
+            "isActive": false,
+            "posX": -2.54929780960083,
+            "posY": 3.276987075805664,
+            "isShowingPhase": false
+        }
+    ]
 }
