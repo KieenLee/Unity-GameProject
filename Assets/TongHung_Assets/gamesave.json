@@ -1,23 +1,36 @@
 {
-    "enemies": [
-        {
-            "prefabName": "Skeleton Enemy",
-            "posX": 22.93280601501465,
-            "posY": 0.8501548171043396,
-            "currentHealth": 80,
-            "maxHealth": 80
-        }
-    ],
+    "enemies": [],
     "guardian": {
-        "currentHealth": 100,
-        "maxHealth": 100
+        "currentHealth": 2944,
+        "maxHealth": 3000
     },
     "treasures": [
         {
+            "id": 3,
+            "isActive": true,
+            "posX": -1.8713278770446778,
+            "posY": -1.0575060844421387,
+            "isShowingPhase": true
+        },
+        {
             "id": 1,
             "isActive": false,
-            "posX": -2.54929780960083,
-            "posY": 3.276987075805664,
+            "posX": -4.086427688598633,
+            "posY": 0.033383846282958987,
+            "isShowingPhase": false
+        },
+        {
+            "id": 2,
+            "isActive": false,
+            "posX": -1.3512496948242188,
+            "posY": 0.6625361442565918,
+            "isShowingPhase": false
+        },
+        {
+            "id": 4,
+            "isActive": false,
+            "posX": 1.4311550855636597,
+            "posY": -0.990325927734375,
             "isShowingPhase": false
         }
     ]

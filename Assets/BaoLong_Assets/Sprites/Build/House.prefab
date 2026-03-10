@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2595794861403002749}
   - component: {fileID: -4861102915641610064}
   - component: {fileID: 7340460665230438969}
+  - component: {fileID: 8696354186057563684}
   m_Layer: 9
   m_Name: House
   m_TagString: Building
@@ -73,7 +74,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -22587275
-  m_SortingLayer: 7
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 997139521, guid: 9129c42590f79e245bb157702eb497e7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -131,6 +132,22 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.5938208, y: 0.72376406}
   m_EdgeRadius: 0
+--- !u!208 &8696354186057563684
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3684999332738102105}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.3, y: 0.165, z: 0.1}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &6161200340698799974
 GameObject:
   m_ObjectHideFlags: 0
