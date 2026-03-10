@@ -10,8 +10,13 @@ public class PlayerInteraction : MonoBehaviour
     public PlayerHUD playerHUD;
     public Transform playerTransform;
 
+    [Header("Mining Settings")]
+    public float miningDamagePerClick = 10f;
+    public float miningStaminaCostPerClick = 1.25f;
+
     private GameObject currentTarget;
     private GameObject currentGroundTracker;
+    private ResourceNode currentResourceNode;
 
     void Start()
     {
@@ -33,7 +38,7 @@ public class PlayerInteraction : MonoBehaviour
 
         if (hit.collider != null)
         {
-            float distance = Vector3.Distance(playerTransform.position, hit.point);
+            float distance = Vector2.Distance(playerTransform.position, hit.point);
 
             // 2. Kiểm tra khoảng cách
             if (distance <= interactionRange)
@@ -54,9 +59,12 @@ public class PlayerInteraction : MonoBehaviour
     void SetNewTarget(GameObject obj)
     {
         currentTarget = obj;
+        Debug.Log($"New Target: {obj.name} on Layer {obj.layer}");
 
         // 3. Kích hoạt GroundTracker
         Transform tracker = obj.transform.Find("GroundTracker");
+        if (tracker == null) tracker = obj.transform.parent?.Find("GroundTracker"); // Check parent too
+
         if (tracker != null)
         {
             currentGroundTracker = tracker.gameObject;
@@ -67,6 +75,21 @@ public class PlayerInteraction : MonoBehaviour
         if (obj.layer == 9 && playerHUD != null)
         {
             playerHUD.ToggleInteractionPrompt(true);
+        }
+
+        // 5. Kiểm tra ResourceNode (Layer 7, 8)
+        if (obj.layer == 7 || obj.layer == 8)
+        {
+            currentResourceNode = obj.GetComponentInParent<ResourceNode>();
+            if (currentResourceNode != null)
+            {
+                currentResourceNode.ShowHealthBar(true);
+                Debug.Log($"ResourceNode found on {currentResourceNode.gameObject.name}");
+            }
+            else
+            {
+                Debug.LogWarning($"GameObject {obj.name} is on Layer {obj.layer} but no ResourceNode found in parent chain!");
+            }
         }
     }
 
@@ -83,6 +106,12 @@ public class PlayerInteraction : MonoBehaviour
             playerHUD.ToggleInteractionPrompt(false);
         }
 
+        if (currentResourceNode != null)
+        {
+            currentResourceNode.ShowHealthBar(false);
+            currentResourceNode = null;
+        }
+
         currentTarget = null;
     }
 
@@ -90,21 +119,32 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (currentTarget == null) return;
 
-        // 5. Xử lý Click chuột (Resource - Layer 7, 8)
+        // 6. Xử lý Click chuột (Resource - Layer 7, 8) - Chế độ nhấn từng lần
         if (Input.GetMouseButtonDown(0))
         {
             if (currentTarget.layer == 7 || currentTarget.layer == 8)
             {
+                if (currentResourceNode == null) return;
+
                 PlayerStats stats = GetComponent<PlayerStats>();
                 if (stats != null && !stats.isExhausted)
                 {
-                    stats.SpendStamina(5f); // Tiêu tốn 5 stamina mỗi lần chặt/đào
-                    Debug.Log("Harvesting Resource: " + currentTarget.name + " (Stamina -5)");
+                    // Tiêu tốn stamina mỗi lần click
+                    stats.SpendStamina(miningStaminaCostPerClick);
+
+                    // Gây sát thương mỗi lần click
+                    currentResourceNode.TakeDamage(miningDamagePerClick);
+
+                    Debug.Log($"Mining {currentTarget.name}: HP {currentResourceNode.currentHealth:F1}, Stamina {stats.currentStamina:F1}");
+                }
+                else if (stats != null && stats.isExhausted)
+                {
+                    Debug.Log("Cannot mine: Player is exhausted!");
                 }
             }
         }
 
-        // 6. Xử lý Phím E (Building - Layer 9)
+        // 7. Xử lý Phím E (Building - Layer 9)
         if (Input.GetKeyDown(KeyCode.E))
         {
             if (currentTarget.layer == 9)
