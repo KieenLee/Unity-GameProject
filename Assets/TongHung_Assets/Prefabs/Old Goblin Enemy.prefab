@@ -58,6 +58,7 @@ MonoBehaviour:
   healthBar: {fileID: 9018085126687172878}
   animator: {fileID: 4935356512317201707}
   guardian: {fileID: 0}
+  isLoadedFromSave: 0
 --- !u!195 &1992444265855757675
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -21,20 +21,27 @@ public class EnemyBase : MonoBehaviour
     protected Transform player;
     public GuardianStatue guardian;
     bool isDead = false;
+    
+    [HideInInspector] public bool isLoadedFromSave = false;
 
     void Start()
     {
         guardian = GuardianStatue.Instance;
-        healthBar.Init(maxHealth);
-        currentHealth = maxHealth;
         agent = GetComponent<NavMeshAgent>();
 
         agent.updateRotation = false;
         agent.updateUpAxis = false;
 
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        
         lastPosition = transform.position;
+
+        if (!isLoadedFromSave)
+        {
+            currentHealth = maxHealth;
+        }
+        
+        healthBar.Init(maxHealth);
+        healthBar.UpdateHealthSlider(currentHealth);
     }
 
     void Update()
@@ -77,10 +84,16 @@ public class EnemyBase : MonoBehaviour
         {
             animator.SetTrigger("attack");
             AudioManager.Instance.PlayEnemyAttack();
-            Health hp = target.GetComponent<Health>();
-            if (hp != null)
+
+            PlayerStats playerStats = target.GetComponent<PlayerStats>();
+            if (playerStats != null)
             {
-                hp.TakeDamage(damage);
+                playerStats.TakeDamage(damage);
+            }
+            Health guardianHealth = target.GetComponent<Health>();
+            if (guardianHealth != null)
+            {
+                guardianHealth.TakeDamage(damage);
             }
 
             lastAttackTime = Time.time;

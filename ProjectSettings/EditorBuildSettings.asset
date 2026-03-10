@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/TongHung_Assets/Scene/Scene Menu.unity
     guid: 00ad305bec54819459e45ced49cc855e
   - enabled: 1
-    path: Assets/Scenes/MainWorld.unity
-    guid: 3b270da360161de429cc1f5ec3da0ac9
+    path: Assets/TongHung_Assets/Scene/MainWorld_Hung.unity
+    guid: 6c06b36ada5569e4dbd19de973ec6756
   m_configObjects: {}

@@ -155,8 +155,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0876b255734188c4db687c62ad5cb1c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 10
-  maxHealth: 100
+  damage: 15
+  maxHealth: 90
   currentHealth: 100
   attackRange: 0.8
   aggroRange: 3
@@ -164,6 +164,7 @@ MonoBehaviour:
   healthBar: {fileID: 2063382329969860656}
   animator: {fileID: 2572840496120148704}
   guardian: {fileID: 0}
+  isLoadedFromSave: 0
 --- !u!195 &7650165191387909095
 NavMeshAgent:
   m_ObjectHideFlags: 0
