@@ -7044,7 +7044,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 7f948fa7d8cf8de4da12baf3260f3a99, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7072,6 +7072,8 @@ MonoBehaviour:
   block: {fileID: 356739615}
   ground: {fileID: 1833363337}
   bridge: {fileID: 1120009573}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 2
   nextGate: {fileID: 359346508}
   nextTreeSpawner: {fileID: 630038379}
@@ -7338,7 +7340,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2121252837
-  m_SortingLayer: -4
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -7532,7 +7534,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 9de8b178b42c68f4889ff2c70c1706fa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7605,6 +7607,8 @@ MonoBehaviour:
   block: {fileID: 1138189635}
   ground: {fileID: 1777912334}
   bridge: {fileID: 630001529}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 3
   nextGate: {fileID: 875462577}
   nextTreeSpawner: {fileID: 1232583447}
@@ -7832,7 +7836,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1304495677
-  m_SortingLayer: 8
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: -1810947407, guid: 3844dca2e7ab8c64db6f669daf34b819, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9681,7 +9685,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 5d6723a1a4f97e64da1d340f458bbbf6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9709,6 +9713,8 @@ MonoBehaviour:
   block: {fileID: 1384062789}
   ground: {fileID: 150509614}
   bridge: {fileID: 528869986}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 4
   nextGate: {fileID: 1516121045}
   nextTreeSpawner: {fileID: 926258273}
@@ -10698,7 +10704,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -324118953
-  m_SortingLayer: -3
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -15727,7 +15733,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1674959549
-  m_SortingLayer: -5
+  m_SortingLayer: -6
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -20292,7 +20298,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -292523551
-  m_SortingLayer: -2
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -20841,7 +20847,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 94f8d1d069792484696b5ab9605543b7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20869,6 +20875,8 @@ MonoBehaviour:
   block: {fileID: 1539322815}
   ground: {fileID: 1228199584}
   bridge: {fileID: 183739175}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 5
   nextGate: {fileID: 0}
   nextTreeSpawner: {fileID: 316943112}
@@ -21293,7 +21301,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -778352897
-  m_SortingLayer: -1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -26764,6 +26772,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   housePrefab: {fileID: 387848313}
   furnacePrefab: {fileID: 1218786844}
+  turretPrefab: {fileID: 0}
+  goldForgePrefab: {fileID: 0}
   buildMenuPanel: {fileID: 1441364354}
   obstacleLayers:
     serializedVersion: 2
@@ -26774,6 +26784,7 @@ MonoBehaviour:
   - {fileID: 1777912337}
   - {fileID: 150509617}
   - {fileID: 1228199585}
+  trackingPrefab: {fileID: 0}
 --- !u!114 &1866769568
 MonoBehaviour:
   m_ObjectHideFlags: 0
