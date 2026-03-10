@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float sprintSpeed = 10f;
     Vector2 moveInput;
+    Animator animator;
 
     PlayerStats stats;
 
@@ -22,6 +23,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         stats = GetComponent<PlayerStats>();
+        animator = GetComponent<Animator>();
 
         startPosition = transform.position;
     }
@@ -68,10 +70,16 @@ public class PlayerController : MonoBehaviour
         // Idle Logic
         else
         {
+            currentSpeed = 0;
             stats.SpendStamina(stats.idleStaminaDrain * Time.deltaTime);
         }
 
         rb.velocity = moveInput * currentSpeed;
+
+        if (animator != null)
+        {
+            animator.SetFloat("moveSpeed", currentSpeed);
+        }
     }
 
     void LoadPlayerPosition()

@@ -17,11 +17,13 @@ public class PlayerInteraction : MonoBehaviour
     private GameObject currentTarget;
     private GameObject currentGroundTracker;
     private ResourceNode currentResourceNode;
+    private Animator animator;
 
     void Start()
     {
         if (playerTransform == null) playerTransform = transform;
         if (playerHUD == null) playerHUD = GetComponent<PlayerHUD>();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
@@ -117,32 +119,41 @@ public class PlayerInteraction : MonoBehaviour
 
     void HandleInput()
     {
-        if (currentTarget == null) return;
+        // 1. Detect mouse release always
+        if (Input.GetMouseButtonUp(0))
+        {
+            if (animator != null) animator.SetBool("isMining", false);
+        }
 
-        // 6. Xử lý Click chuột (Resource - Layer 7, 8) - Chế độ nhấn từng lần
+        // 2. Detect click for Attack/Mining
         if (Input.GetMouseButtonDown(0))
         {
-            if (currentTarget.layer == 7 || currentTarget.layer == 8)
+            // If we have a target and it's interactable
+            if (currentTarget != null && (currentTarget.layer == 7 || currentTarget.layer == 8))
             {
-                if (currentResourceNode == null) return;
-
-                PlayerStats stats = GetComponent<PlayerStats>();
-                if (stats != null && !stats.isExhausted)
+                if (currentResourceNode != null)
                 {
-                    // Tiêu tốn stamina mỗi lần click
-                    stats.SpendStamina(miningStaminaCostPerClick);
-
-                    // Gây sát thương mỗi lần click
-                    currentResourceNode.TakeDamage(miningDamagePerClick);
-
-                    Debug.Log($"Mining {currentTarget.name}: HP {currentResourceNode.currentHealth:F1}, Stamina {stats.currentStamina:F1}");
-                }
-                else if (stats != null && stats.isExhausted)
-                {
-                    Debug.Log("Cannot mine: Player is exhausted!");
+                    PlayerStats stats = GetComponent<PlayerStats>();
+                    if (stats != null && !stats.isExhausted)
+                    {
+                        stats.SpendStamina(miningStaminaCostPerClick);
+                        currentResourceNode.TakeDamage(miningDamagePerClick);
+                        if (animator != null) animator.SetBool("isMining", true);
+                        Debug.Log($"Mining {currentTarget.name}: HP {currentResourceNode.currentHealth:F1}");
+                    }
+                    else if (stats != null && stats.isExhausted)
+                    {
+                        if (animator != null) animator.SetBool("isMining", false);
+                    }
                 }
             }
+            else // Generic Attack if no target or target is not a resource
+            {
+                if (animator != null) animator.SetTrigger("isAttacking");
+            }
         }
+
+        if (currentTarget == null) return;
 
         // 7. Xử lý Phím E (Building - Layer 9)
         if (Input.GetKeyDown(KeyCode.E))
