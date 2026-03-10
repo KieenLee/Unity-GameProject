@@ -11,14 +11,14 @@
       "hash": "7d4ecbd3bf148efbb6c9c07b28fdedd5c44855e8"
     },
     "com.coplaydev.unity-mcp": {
-      "version": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity",
+      "version": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.0.2",
         "com.unity.test-framework": "1.1.31"
       },
-      "hash": "74f8606671fbcdbb2f3f29ab75762a3c56e2986e"
+      "hash": "a7c715fb1f2b7741b46f5ee48c70aa3bb1189bd2"
     },
     "com.h8man.2d.navmeshplus": {
       "version": "https://github.com/h8man/NavMeshPlus.git",

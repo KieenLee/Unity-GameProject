@@ -11,7 +11,7 @@ public class ResourceSpawner : MonoBehaviour
     public class Resource
     {
         public GameObject prefab;
-        public int maxAmount = 5;
+        public int maxAmount = 25;
         public float respawnTime = 10f;
         public float checkRadius = 0.4f;
         public LayerMask checkLayer;
