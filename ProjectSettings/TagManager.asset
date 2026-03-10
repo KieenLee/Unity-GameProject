@@ -9,6 +9,7 @@ TagManager:
   - Enemy
   - Resource
   - Building
+  - Tree
   layers:
   - Default
   - TransparentFX
@@ -21,7 +22,7 @@ TagManager:
   - Tree
   - Building
   - Resource
-  - 
+  - Enemy
   - 
   - 
   - 

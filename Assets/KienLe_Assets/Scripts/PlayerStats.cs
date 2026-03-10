@@ -16,6 +16,10 @@ public class PlayerStats : MonoBehaviour
     public float walkStaminaDrain = 0.8f;
     public float sprintStaminaDrain = 1.5f;
 
+
+    public float baseDamage = 10f;
+    public float currentDamage = 10f;
+
     [Header("States")]
     public bool isExhausted = false;
     private Animator animator;
@@ -148,5 +152,18 @@ public class PlayerStats : MonoBehaviour
         {
             SavePlayerStats();
         }
+    }
+
+
+    // --- CHÈN THÊM ĐOẠN NÀY VÀO CUỐI FILE ---
+    public System.Collections.IEnumerator BuffDamage(float amount, float duration)
+    {
+        currentDamage += amount;
+        Debug.Log("Damage đã tăng lên: " + currentDamage);
+
+        yield return new WaitForSeconds(duration); // Chờ hết thời gian (duration)
+
+        currentDamage -= amount;
+        Debug.Log("Hết thời gian buff, Damage trở lại: " + currentDamage);
     }
 }

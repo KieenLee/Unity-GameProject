@@ -13,6 +13,12 @@ public class PlayerInteraction : MonoBehaviour
     [Header("Mining Settings")]
     public float miningDamagePerClick = 10f;
     public float miningStaminaCostPerClick = 1.25f;
+    
+    [Header("Attack Settings")]
+    public float attackRadius = 1.0f;
+    public float attackOffset = 0.5f;
+    public float attackStaminaCost = 2.0f;
+    public LayerMask enemyLayers;
 
     private GameObject currentTarget;
     private GameObject currentGroundTracker;
@@ -149,9 +155,15 @@ public class PlayerInteraction : MonoBehaviour
             }
             else // Generic Attack if no target or target is not a resource
             {
-                if (animator != null) animator.SetTrigger("isAttacking");
+                PlayerStats stats = GetComponent<PlayerStats>();
+                if (stats != null && !stats.isExhausted)
+                {
+                    stats.SpendStamina(attackStaminaCost);
+                    if (animator != null) animator.SetTrigger("isAttacking");
+                    PerformAttack(stats.currentDamage);
+                }
             }
-        }
+        } // Closing brace for if (Input.GetMouseButtonDown(0))
 
         if (currentTarget == null) return;
 
@@ -163,5 +175,46 @@ public class PlayerInteraction : MonoBehaviour
                 Debug.Log("Opening Building UI: " + currentTarget.name);
             }
         }
+    }
+
+    void PerformAttack(float damage)
+    {
+        // Xác định vị trí tâm của vòng tròn tấn công (phía trước người chơi)
+        Vector2 attackPos = (Vector2)transform.position;
+        
+        // Nếu dùng SpriteRenderer để flip, ta có thể check flipX
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            attackPos.x += sr.flipX ? -attackOffset : attackOffset;
+        }
+
+        // Tìm tất cả các đối tượng trong vùng tấn công
+        Collider2D[] results = Physics2D.OverlapCircleAll(attackPos, attackRadius, enemyLayers);
+
+        foreach (var res in results)
+        {
+            EnemyBase enemy = res.GetComponent<EnemyBase>();
+            if (enemy == null) enemy = res.GetComponentInParent<EnemyBase>();
+
+            if (enemy != null)
+            {
+                enemy.TakeDamage((int)damage);
+                Debug.Log($"Hit enemy: {res.gameObject.name}, Damage: {damage}");
+            }
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        // Vẽ vùng tấn công trong Editor để dễ debug
+        Vector2 attackPos = (Vector2)transform.position;
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            attackPos.x += sr.flipX ? -attackOffset : attackOffset;
+        }
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(attackPos, attackRadius);
     }
 }

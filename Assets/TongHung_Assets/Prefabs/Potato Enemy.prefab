@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8374834993035514928}
   - component: {fileID: 5162773976157914242}
   - component: {fileID: 6278031708724778835}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Potato Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -164,7 +164,7 @@ GameObject:
   - component: {fileID: 481549541377297847}
   - component: {fileID: 9061779379588308443}
   - component: {fileID: 5159456626033750315}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Potato Enemy Anim
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -137482913
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -146006066, guid: 7877f973764317c4890328d077aba59c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -275,6 +275,14 @@ PrefabInstance:
       propertyPath: m_PresetInfoIsWorld
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1270589988718021584, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2020778668802614427, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 11
+      objectReference: {fileID: 0}
     - target: {fileID: 4054794550462032755, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_SortingLayerID
       value: -9196759
@@ -282,6 +290,14 @@ PrefabInstance:
     - target: {fileID: 4888515374502297997, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_Name
       value: Health Bar Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 4888515374502297997, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6205229382233508888, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 8061299227254214796, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_Pivot.x
@@ -362,6 +378,10 @@ PrefabInstance:
     - target: {fileID: 8061299227254214796, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185110962198448913, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

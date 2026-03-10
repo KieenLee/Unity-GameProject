@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3785760217335792117}
   - component: {fileID: 6442311871015202369}
   - component: {fileID: 8435990049996213183}
+  - component: {fileID: 5429589182203429759}
   m_Layer: 10
   m_Name: BeeTroot
   m_TagString: Resource
@@ -75,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2128059465
-  m_SortingLayer: 5
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -1446208607, guid: 939b22118b82d47468fb8520fd4198bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -154,6 +155,22 @@ MonoBehaviour:
   spreadForce: 2
   healthBar: {fileID: 5578002582831084317}
   destructionParticles: {fileID: 0}
+--- !u!208 &5429589182203429759
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4844112220785538750}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.00001, y: 0.00001, z: 0.1}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &6216734181909183715
 GameObject:
   m_ObjectHideFlags: 0

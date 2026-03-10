@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5816936818374970138}
   - component: {fileID: 6681309404803457117}
   - component: {fileID: 7466377165812877782}
+  - component: {fileID: 8787922761061303003}
   m_Layer: 9
   m_Name: Furnace
   m_TagString: Building
@@ -166,6 +167,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 462c17759cbe1cf409b0a76312f00fc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!208 &8787922761061303003
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3352472930286060767}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.24, y: 0.00001, z: 0.1}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &6916762871206010767
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4382885223637630551}
   - component: {fileID: 2646760649424231769}
   - component: {fileID: 5816936818374970138}
+  - component: {fileID: 7988394169840292105}
   m_Layer: 9
   m_Name: GoldForge
   m_TagString: Building
@@ -131,6 +132,22 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!208 &7988394169840292105
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3352472930286060767}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.18, y: 0.045, z: 0.1}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &6916762871206010767
 GameObject:
   m_ObjectHideFlags: 0

@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 333989810191344956}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.006, y: -0.42, z: 0}
+  m_LocalPosition: {x: 0.002, y: 0.269, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 2504654604964873012}
   - component: {fileID: 4702488085734460138}
   - component: {fileID: 6383123380827550505}
+  - component: {fileID: 1008554117014479402}
   m_Layer: 8
   m_Name: Tree
   m_TagString: Tree
@@ -181,7 +182,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2128059465
-  m_SortingLayer: 5
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -2013549349, guid: 2cd1443c7ebfddb40a67a4bc9da971a3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -226,10 +227,10 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.000121831894, y: -0.42205453}
+  m_Offset: {x: 0.000121831894, y: 0.26036084}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 0.875, y: 1.34375}
     newSize: {x: 0.875, y: 1.34375}
     adaptiveTilingThreshold: 0.5
@@ -237,7 +238,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.3266282, y: 0.24554205}
+  m_Size: {x: 0.3266282, y: 0.23054385}
   m_EdgeRadius: 0
 --- !u!114 &6383123380827550505
 MonoBehaviour:
@@ -260,6 +261,22 @@ MonoBehaviour:
   spreadForce: 2
   healthBar: {fileID: 8586210887544986377}
   destructionParticles: {fileID: 0}
+--- !u!208 &1008554117014479402
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387351529776089785}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.00001, y: 0.00001, z: 0.54}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.67200005, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1001 &4839399058339421234
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -350,7 +367,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8061299227254214796, guid: e5a3bc44646a9364c98a78b6d57cc1ce, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.748
+      value: -0.13
       objectReference: {fileID: 0}
     - target: {fileID: 8061299227254214796, guid: e5a3bc44646a9364c98a78b6d57cc1ce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

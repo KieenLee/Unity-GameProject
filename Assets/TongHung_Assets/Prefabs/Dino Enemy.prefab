@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5556399107128111767}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: 8657470049461911855}
   - component: {fileID: 8665793241964567266}
   - component: {fileID: 1742836899262086526}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Health Bar Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -165,7 +165,7 @@ GameObject:
   - component: {fileID: 8199904376535149510}
   - component: {fileID: 7881627801300634518}
   - component: {fileID: 1436531236971344897}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Dino Enemy Anim
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -137482913
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 1960361320, guid: 0bdd2c44260f5ac459a6306fb006866d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -271,7 +271,7 @@ GameObject:
   - component: {fileID: 2563950245560994374}
   - component: {fileID: 7804341809222348935}
   - component: {fileID: 4081556007182714552}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -346,7 +346,7 @@ GameObject:
   - component: {fileID: 8112601274100972763}
   - component: {fileID: 4790135260937924390}
   - component: {fileID: 2589822334701242544}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -420,7 +420,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8770243722295932471}
   - component: {fileID: 4934795049236353137}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -512,7 +512,7 @@ GameObject:
   - component: {fileID: 7545282920033008977}
   - component: {fileID: 9026433337052961933}
   - component: {fileID: 1941313846156607890}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Dino Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}

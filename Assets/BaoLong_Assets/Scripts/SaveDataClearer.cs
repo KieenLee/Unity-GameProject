@@ -6,9 +6,9 @@ public static class SaveDataClearer
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void ClearSaveData()
     {
-        Debug.Log("Clearing all PlayerPrefs for a fresh start.");
-        PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
+        //Debug.Log("Clearing all PlayerPrefs for a fresh start.");
+        //PlayerPrefs.DeleteAll();
+        //PlayerPrefs.Save();
         
         // Gợi ý: Khi bạn muốn giữ lại save, chỉ cần comment dòng DeleteAll() phía trên lại.
     }
