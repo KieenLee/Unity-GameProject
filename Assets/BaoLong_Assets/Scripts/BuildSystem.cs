@@ -6,15 +6,20 @@ public class BuildSystem : MonoBehaviour
 {
     public GameObject housePrefab;
     public GameObject furnacePrefab;
+    public GameObject turretPrefab;
+    public GameObject goldForgePrefab;
 
     public GameObject buildMenuPanel;
 
     public LayerMask obstacleLayers;
 
-    public Tilemap[] groundTilemaps; // nhiều tilemap đất
+    public Tilemap[] groundTilemaps;
+
+    public GameObject trackingPrefab;
 
     private GameObject buildingToBuild;
     private GameObject previewObject;
+    private GameObject trackingObject;
 
     void Update()
     {
@@ -30,9 +35,16 @@ public class BuildSystem : MonoBehaviour
         {
             previewObject = Instantiate(buildingToBuild);
             SetPreview(previewObject);
+
+            trackingObject = Instantiate(trackingPrefab);
         }
 
         previewObject.transform.position = mousePos;
+
+        if (trackingObject != null)
+        {
+            trackingObject.transform.position = mousePos;
+        }
 
         bool blocked = Physics2D.OverlapCircle(mousePos, 0.4f, obstacleLayers);
 
@@ -47,7 +59,10 @@ public class BuildSystem : MonoBehaviour
             Instantiate(buildingToBuild, mousePos, Quaternion.identity);
 
             Destroy(previewObject);
+            Destroy(trackingObject);
+
             previewObject = null;
+            trackingObject = null;
             buildingToBuild = null;
         }
 
@@ -80,6 +95,15 @@ public class BuildSystem : MonoBehaviour
         StartBuild(furnacePrefab);
     }
 
+    public void SelectTurret()
+    {
+        StartBuild(turretPrefab);
+    }
+    public void SelectGoldForge()
+    {
+        StartBuild(goldForgePrefab);
+    }
+
     void StartBuild(GameObject prefab)
     {
         buildingToBuild = prefab;
@@ -89,6 +113,9 @@ public class BuildSystem : MonoBehaviour
 
         if (previewObject != null)
             Destroy(previewObject);
+
+        if (trackingObject != null)
+            Destroy(trackingObject);
     }
 
     void CancelBuild()
@@ -97,6 +124,9 @@ public class BuildSystem : MonoBehaviour
 
         if (previewObject != null)
             Destroy(previewObject);
+
+        if (trackingObject != null)
+            Destroy(trackingObject);
 
         if (buildMenuPanel != null)
             buildMenuPanel.SetActive(true);
