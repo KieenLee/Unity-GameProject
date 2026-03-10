@@ -84,14 +84,16 @@ public class ResourceNode : MonoBehaviour
         int amount = Random.Range(minDropAmount, maxDropAmount + 1);
         for (int i = 0; i < amount; i++)
         {
-            GameObject loot = Instantiate(itemPrefab, transform.position, Quaternion.identity);
+            // 1. Instantiate Prefab
+            GameObject item = Instantiate(itemPrefab, transform.position + Vector3.up * 0.5f, Quaternion.identity);
             
-            // Add a small random force if the loot has a Rigidbody2D
-            Rigidbody2D rb = loot.GetComponent<Rigidbody2D>();
+            // 2. Random burst force (Task 2)
+            Rigidbody2D rb = item.GetComponent<Rigidbody2D>();
             if (rb != null)
             {
-                Vector2 randomDir = Random.insideUnitCircle.normalized;
-                rb.AddForce(randomDir * spreadForce, ForceMode2D.Impulse);
+                // Văng sang trái/phải ngẫu nhiên và nhảy lên trên
+                Vector2 force = new Vector2(Random.Range(-1f, 1f), 2f);
+                rb.AddForce(force, ForceMode2D.Impulse);
             }
         }
     }
