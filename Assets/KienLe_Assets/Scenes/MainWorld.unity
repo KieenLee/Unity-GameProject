@@ -7076,8 +7076,7 @@ MonoBehaviour:
   abysszone: {fileID: 0}
   gateID: 2
   nextGate: {fileID: 359346508}
-  nextTreeSpawner: {fileID: 630038379}
-  nextOreSpawner: {fileID: 93469285}
+  nextSpawner: {fileID: 0}
 --- !u!61 &268098856
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7611,8 +7610,7 @@ MonoBehaviour:
   abysszone: {fileID: 0}
   gateID: 3
   nextGate: {fileID: 875462577}
-  nextTreeSpawner: {fileID: 1232583447}
-  nextOreSpawner: {fileID: 1686620552}
+  nextSpawner: {fileID: 0}
 --- !u!1 &368368486
 GameObject:
   m_ObjectHideFlags: 0
@@ -9717,8 +9715,7 @@ MonoBehaviour:
   abysszone: {fileID: 0}
   gateID: 4
   nextGate: {fileID: 1516121045}
-  nextTreeSpawner: {fileID: 926258273}
-  nextOreSpawner: {fileID: 1269800492}
+  nextSpawner: {fileID: 0}
 --- !u!61 &875462581
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20879,8 +20876,7 @@ MonoBehaviour:
   abysszone: {fileID: 0}
   gateID: 5
   nextGate: {fileID: 0}
-  nextTreeSpawner: {fileID: 316943112}
-  nextOreSpawner: {fileID: 1379223087}
+  nextSpawner: {fileID: 0}
 --- !u!61 &1516121049
 BoxCollider2D:
   m_ObjectHideFlags: 0
