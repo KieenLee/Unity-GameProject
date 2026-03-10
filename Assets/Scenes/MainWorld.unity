@@ -122,68 +122,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1001 &6947098
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6633965319346713775, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_Name
-      value: 'Ore '
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.46
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9050975351467513564, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
---- !u!1 &6947099 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6633965319346713775, guid: 26eb3171accc7d94f8eb96002c5416b6, type: 3}
-  m_PrefabInstance: {fileID: 6947098}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &35203511
 GameObject:
   m_ObjectHideFlags: 0
@@ -257,7 +195,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 7f948fa7d8cf8de4da12baf3260f3a99, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -285,10 +223,11 @@ MonoBehaviour:
   block: {fileID: 313190075}
   ground: {fileID: 2046545885}
   bridge: {fileID: 230389447}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 2
   nextGate: {fileID: 612439444}
-  nextTreeSpawner: {fileID: 438969614}
-  nextOreSpawner: {fileID: 1656802876}
+  nextSpawner: {fileID: 0}
 --- !u!61 &35203515
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -603,7 +542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 599124735}
-  orePrefab: {fileID: 6947099}
+  orePrefab: {fileID: 0}
   spawnAmount: 5
   checkRadius: 0.4
   oreLayer:
@@ -833,7 +772,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 599124735}
-  treePrefab: {fileID: 426564727}
+  treePrefab: {fileID: 0}
   treeCount: 5
   oreLayer:
     serializedVersion: 2
@@ -885,7 +824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 258894202}
-  orePrefab: {fileID: 6947099}
+  orePrefab: {fileID: 0}
   spawnAmount: 5
   checkRadius: 0.4
   oreLayer:
@@ -3544,7 +3483,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2121252837
-  m_SortingLayer: -4
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -4073,7 +4012,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 94f8d1d069792484696b5ab9605543b7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4101,10 +4040,11 @@ MonoBehaviour:
   block: {fileID: 1012318915}
   ground: {fileID: 1144260861}
   bridge: {fileID: 1028653115}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 5
   nextGate: {fileID: 0}
-  nextTreeSpawner: {fileID: 584298500}
-  nextOreSpawner: {fileID: 1631712284}
+  nextSpawner: {fileID: 0}
 --- !u!61 &402273423
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4150,68 +4090,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!1001 &426564726
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 387351529776089785, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_Name
-      value: Tree
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.54
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1861134191137618322, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
---- !u!1 &426564727 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 387351529776089785, guid: ae5fa351ac65e014e8f0d62299a5d53d, type: 3}
-  m_PrefabInstance: {fileID: 426564726}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &438969614
 GameObject:
   m_ObjectHideFlags: 0
@@ -4242,7 +4120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 2046545887}
-  treePrefab: {fileID: 426564727}
+  treePrefab: {fileID: 0}
   treeCount: 5
   oreLayer:
     serializedVersion: 2
@@ -4293,7 +4171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 1144260863}
-  treePrefab: {fileID: 426564727}
+  treePrefab: {fileID: 0}
   treeCount: 5
   oreLayer:
     serializedVersion: 2
@@ -4371,7 +4249,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1338314075
-  m_SortingLayer: 2
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -8463,7 +8341,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 9de8b178b42c68f4889ff2c70c1706fa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8536,10 +8414,11 @@ MonoBehaviour:
   block: {fileID: 773366869}
   ground: {fileID: 2089878689}
   bridge: {fileID: 1887431249}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 3
   nextGate: {fileID: 2051995566}
-  nextTreeSpawner: {fileID: 1873513408}
-  nextOreSpawner: {fileID: 2032801222}
+  nextSpawner: {fileID: 0}
 --- !u!1 &633791967
 GameObject:
   m_ObjectHideFlags: 0
@@ -8570,7 +8449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 258894202}
-  treePrefab: {fileID: 426564727}
+  treePrefab: {fileID: 0}
   treeCount: 5
   oreLayer:
     serializedVersion: 2
@@ -8757,7 +8636,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -292523551
-  m_SortingLayer: -2
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -9074,7 +8953,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -324118953
-  m_SortingLayer: -3
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -9233,6 +9112,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   housePrefab: {fileID: 3684999332738102105, guid: a102b967685495f42ab93c36eda86fb2, type: 3}
   furnacePrefab: {fileID: 3352472930286060767, guid: a778cafc2ce6ffd4c9e57865957c42af, type: 3}
+  turretPrefab: {fileID: 0}
+  goldForgePrefab: {fileID: 0}
   buildMenuPanel: {fileID: 2028342770}
   obstacleLayers:
     serializedVersion: 2
@@ -9243,6 +9124,7 @@ MonoBehaviour:
   - {fileID: 2089878691}
   - {fileID: 599124735}
   - {fileID: 1144260863}
+  trackingPrefab: {fileID: 0}
 --- !u!114 &893557933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9736,7 +9618,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -778352897
-  m_SortingLayer: -1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -15287,6 +15169,8 @@ MonoBehaviour:
     m_Bits: 1920
   playerHUD: {fileID: 1291656133}
   playerTransform: {fileID: 1291656140}
+  miningDamagePerClick: 10
+  miningStaminaCostPerClick: 1.25
 --- !u!114 &1291656133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15303,6 +15187,10 @@ MonoBehaviour:
   healthSlider: {fileID: 607913945}
   staminaSlider: {fileID: 989150634}
   interactionPrompt: {fileID: 1915904252}
+  inventoryPanel: {fileID: 0}
+  slotPrefab: {fileID: 0}
+  slotContainer: {fileID: 0}
+  resourceText: {fileID: 0}
 --- !u!114 &1291656134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15462,7 +15350,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1304495677
-  m_SortingLayer: 8
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: -1810947407, guid: 3844dca2e7ab8c64db6f669daf34b819, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -15760,7 +15648,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1674959549
-  m_SortingLayer: -5
+  m_SortingLayer: -6
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -20311,7 +20199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 1144260863}
-  orePrefab: {fileID: 6947099}
+  orePrefab: {fileID: 0}
   spawnAmount: 5
   checkRadius: 0.4
   oreLayer:
@@ -20408,7 +20296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 2046545887}
-  orePrefab: {fileID: 6947099}
+  orePrefab: {fileID: 0}
   spawnAmount: 5
   checkRadius: 0.4
   oreLayer:
@@ -20713,7 +20601,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 2089878691}
-  treePrefab: {fileID: 426564727}
+  treePrefab: {fileID: 0}
   treeCount: 5
   oreLayer:
     serializedVersion: 2
@@ -21415,7 +21303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundTilemap: {fileID: 2089878691}
-  orePrefab: {fileID: 6947099}
+  orePrefab: {fileID: 0}
   spawnAmount: 5
   checkRadius: 0.4
   oreLayer:
@@ -21538,7 +21426,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1338314075
-  m_SortingLayer: 2
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -24086,7 +23974,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1365717825
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 5d6723a1a4f97e64da1d340f458bbbf6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -24114,10 +24002,11 @@ MonoBehaviour:
   block: {fileID: 696214674}
   ground: {fileID: 599124733}
   bridge: {fileID: 1193439492}
+  abyss: {fileID: 0}
+  abysszone: {fileID: 0}
   gateID: 4
   nextGate: {fileID: 402273419}
-  nextTreeSpawner: {fileID: 192812477}
-  nextOreSpawner: {fileID: 173317333}
+  nextSpawner: {fileID: 0}
 --- !u!61 &2051995570
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -24220,7 +24109,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1338314075
-  m_SortingLayer: 2
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -26558,6 +26447,4 @@ SceneRoots:
   - {fileID: 173317336}
   - {fileID: 1631712287}
   - {fileID: 893557934}
-  - {fileID: 6947098}
-  - {fileID: 426564726}
   - {fileID: 1505629687}
