@@ -18,6 +18,7 @@ public class PlayerStats : MonoBehaviour
 
     [Header("States")]
     public bool isExhausted = false;
+    private Animator animator;
 
     private const string PLAYER_HP_KEY = "PlayerHP";
     private const string PLAYER_STAMINA_KEY = "PlayerStamina";
@@ -26,6 +27,7 @@ public class PlayerStats : MonoBehaviour
     void Start()
     {
         LoadPlayerStats();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
@@ -88,7 +90,16 @@ public class PlayerStats : MonoBehaviour
     void Die()
     {
         Debug.Log("Player has died!");
-        InGameUiManager.Instance.ShowLose();
+        if (animator != null) animator.SetTrigger("isDead");
+        
+        if (InGameUiManager.Instance != null)
+        {
+            InGameUiManager.Instance.ShowLose();
+        }
+        else
+        {
+            Debug.LogWarning("InGameUiManager.Instance is null. Lose UI will not show.");
+        }
     }
 
     public void AddHP(float amount)
