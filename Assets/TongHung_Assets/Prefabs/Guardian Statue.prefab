@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 947287992387307485}
   - component: {fileID: 4212184784815439813}
   - component: {fileID: 374419971987986543}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: 'Dead '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -221,8 +221,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -137482913
-  m_SortingLayer: 3
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -242,7 +242,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7927083532907438454}
   - component: {fileID: 4836271411629336522}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Obstancle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -292,7 +292,7 @@ GameObject:
   - component: {fileID: 5419202080978133436}
   - component: {fileID: 4261954421464491037}
   - component: {fileID: 5093795524258215668}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Guardian Statue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -403,7 +403,7 @@ GameObject:
   - component: {fileID: 5762948906635513021}
   - component: {fileID: 8913587314261043718}
   - component: {fileID: 4308814563152139876}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Nomal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -633,8 +633,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -137482913
-  m_SortingLayer: 3
+  m_SortingLayerID: -22587275
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -654,7 +654,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7837863744797302953}
   - component: {fileID: 5114489217270931860}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Obstancle (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -708,17 +708,33 @@ PrefabInstance:
       propertyPath: m_PresetInfoIsWorld
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1270589988718021584, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2020778668802614427, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 2332853209538375099, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_SizeDelta.x
       value: 168.1
       objectReference: {fileID: 0}
     - target: {fileID: 4054794550462032755, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_SortingLayerID
-      value: -9196759
+      value: -137482913
       objectReference: {fileID: 0}
     - target: {fileID: 4888515374502297997, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_Name
       value: Health Bar Canvas (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4888515374502297997, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6205229382233508888, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8061299227254214796, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_Pivot.x
@@ -799,6 +815,10 @@ PrefabInstance:
     - target: {fileID: 8061299227254214796, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185110962198448913, guid: 7a30827450168a444a7098e23af9d75c, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
