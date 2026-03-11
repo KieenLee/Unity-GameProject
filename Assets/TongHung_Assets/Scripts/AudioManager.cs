@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -48,6 +49,30 @@ public class AudioManager : MonoBehaviour
             buildingLoopSource = gameObject.AddComponent<AudioSource>();
             buildingLoopSource.loop = true;
             buildingLoopSource.playOnAwake = false;
+        }
+    }
+
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    // Tự động xử lý audio khi đổi scene
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Dừng các âm thanh loop liên quan đến gameplay
+        StopPlayerMovementSound();
+        StopBuildingLoop();
+
+        // Nếu về Scene Menu (index 0), dừng nhạc nền của MainWorld
+        if (scene.buildIndex == 0)
+        {
+            StopMusic();
         }
     }
     void Start()
@@ -189,9 +214,26 @@ public class AudioManager : MonoBehaviour
         sfxAudioSource.PlayOneShot(Craft);
     }
 
-    // Update is called once per frame
+    // --- Music Control ---
+    public void StopMusic()
+    {
+        if (musicAudioSource != null && musicAudioSource.isPlaying)
+        {
+            musicAudioSource.Stop();
+        }
+    }
+
+    public void PlayMusic(AudioClip clip = null)
+    {
+        if (musicAudioSource == null) return;
+        if (clip != null) musicAudioSource.clip = clip;
+        if (musicAudioSource.clip != null)
+        {
+            musicAudioSource.Play();
+        }
+    }
+
     void Update()
     {
-        
     }
 }
