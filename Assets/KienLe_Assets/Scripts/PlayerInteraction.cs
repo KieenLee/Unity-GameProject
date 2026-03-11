@@ -172,7 +172,52 @@ public class PlayerInteraction : MonoBehaviour
         {
             if (currentTarget.layer == 9)
             {
-                Debug.Log("Opening Building UI: " + currentTarget.name);
+                // Kiểm tra xem có phải House không (có script HouseInteract)
+                HouseInteract houseInteract = currentTarget.GetComponent<HouseInteract>();
+                if (houseInteract == null)
+                    houseInteract = currentTarget.GetComponentInParent<HouseInteract>();
+
+                if (houseInteract != null && HouseCraftPanel.Instance != null)
+                {
+                    if (HouseCraftPanel.Instance.IsPanelActive())
+                        HouseCraftPanel.Instance.HidePanel();
+                    else
+                        HouseCraftPanel.Instance.ShowPanel();
+                }
+                else
+                {
+                    // Kiểm tra xem có phải Furnace không (có script FurnaceInteract)
+                    FurnaceInteract furnaceInteract = currentTarget.GetComponent<FurnaceInteract>();
+                    if (furnaceInteract == null)
+                        furnaceInteract = currentTarget.GetComponentInParent<FurnaceInteract>();
+
+                    if (furnaceInteract != null && FurnaceCraftPanel.Instance != null)
+                    {
+                        if (FurnaceCraftPanel.Instance.IsPanelActive())
+                            FurnaceCraftPanel.Instance.HidePanel();
+                        else
+                            FurnaceCraftPanel.Instance.ShowPanel();
+                    }
+                    else
+                    {
+                        // Kiểm tra xem có phải GoldForge không (có script GoldForgeInteract)
+                        GoldForgeInteract goldForgeInteract = currentTarget.GetComponent<GoldForgeInteract>();
+                        if (goldForgeInteract == null)
+                            goldForgeInteract = currentTarget.GetComponentInParent<GoldForgeInteract>();
+
+                        if (goldForgeInteract != null && GoldForgeCraftPanel.Instance != null)
+                        {
+                            if (GoldForgeCraftPanel.Instance.IsPanelActive())
+                                GoldForgeCraftPanel.Instance.HidePanel();
+                            else
+                                GoldForgeCraftPanel.Instance.ShowPanel();
+                        }
+                        else
+                        {
+                            Debug.Log("Opening Building UI: " + currentTarget.name);
+                        }
+                    }
+                }
             }
         }
     }

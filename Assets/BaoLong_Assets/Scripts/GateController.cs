@@ -11,8 +11,13 @@ public class GateController : MonoBehaviour
     [Tooltip("Unique ID for each gate (e.g., 1, 2, 3...)")]
     public int gateID = 0;
 
+    [Tooltip("Amount of Gold required to open this gate")]
+    public int requiredGold = 50;
+
     public GameObject nextGate;
     public GameObject nextSpawner;
+    public GameObject gateWin;
+    public GameObject previousGate;
     
 
     private bool playerNear = false;
@@ -38,6 +43,12 @@ public class GateController : MonoBehaviour
             if (nextSpawner != null)
                 nextSpawner.SetActive(true);
 
+            if (gateWin != null)
+                gateWin.SetActive(true);
+
+            if (previousGate != null)
+                previousGate.SetActive(false);
+
             opened = true;
 
             if (EnemyManager.instance != null)
@@ -51,7 +62,47 @@ public class GateController : MonoBehaviour
     {
         if (playerNear && Input.GetKeyDown(KeyCode.E) && !opened)
         {
+            if (GateUnlockPanel.Instance != null && !GateUnlockPanel.Instance.IsPanelActive())
+            {
+                GateUnlockPanel.Instance.ShowPanel(this);
+            }
+            else if (GateUnlockPanel.Instance == null)
+            {
+                // Fallback in case UI is not set up
+                AttemptUnlock();
+            }
+        }
+    }
+
+    public void AttemptUnlock()
+    {
+        if (InventoryManager.Instance != null)
+        {
+            int currentGold = InventoryManager.Instance.GetResourceAmount("Gold");
+            if (currentGold >= requiredGold)
+            {
+                Debug.Log($"[GateController] Unlocking Gate {gateID}. gateWin is {(gateWin != null ? "ASSIGNED" : "NULL")}");
+                InventoryManager.Instance.RemoveResource("Gold", requiredGold);
+                OpenGate();
+                
+                if (GateUnlockPanel.Instance != null)
+                {
+                    GateUnlockPanel.Instance.HidePanel();
+                }
+            }
+            else
+            {
+                Debug.Log("Not enough gold to unlock gate " + gateID + ". Required: " + requiredGold + ", Current: " + currentGold);
+            }
+        }
+        else
+        {
+            // Fallback for testing without inventory
             OpenGate();
+            if (GateUnlockPanel.Instance != null)
+            {
+                GateUnlockPanel.Instance.HidePanel();
+            }
         }
     }
 
@@ -75,6 +126,18 @@ public class GateController : MonoBehaviour
         if (nextSpawner != null)
             nextSpawner.SetActive(true);
 
+        if (gateWin != null)
+        {
+            Debug.Log($"[GateController] Setting gateWin ACTIVE for Gate {gateID}");
+            gateWin.SetActive(true);
+        }
+
+        // Tắt cổng trước đó nếu có
+        if (previousGate != null)
+        {
+            Debug.Log($"[GateController] Deactivating previous gate for Gate {gateID}");
+            previousGate.SetActive(false);
+        }
 
         opened = true;
 

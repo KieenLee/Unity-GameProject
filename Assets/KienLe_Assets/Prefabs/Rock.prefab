@@ -73,8 +73,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1488792921
-  m_SortingLayer: 6
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 1148477150, guid: 99f6138c8d5b29a4ba5feaf39ed1ea40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!114 &5507135182528084047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b1d9605b72667a488936aab1af2ff86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemName: Rock
+  itemName: Stone
   amount: 1
   pickupDistance: 2
   moveSpeed: 5

@@ -26,11 +26,8 @@ public class BuildSystem : MonoBehaviour
     private GameObject previewObject;
     private GameObject trackingObject;
 
-    // ===== Resources =====
-    public int wood = 20;
-    public int stone = 20;
-    public int plank = 0;
-    public int coal = 0;
+    // ===== Resources are read from InventoryManager =====
+    // (No hardcoded fields — inventory is the single source of truth)
 
     // ===== Cost =====
     int woodCost;
@@ -84,7 +81,7 @@ public class BuildSystem : MonoBehaviour
             HideCost();
         }
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.B))
         {
             CancelBuild();
         }
@@ -103,45 +100,56 @@ public class BuildSystem : MonoBehaviour
         return false;
     }
 
-    public void SelectHouse()
+public void SelectHouse()
     {
-        StartBuild(housePrefab);
-
-        woodCost = 10;
+        woodCost  = 10;
         stoneCost = 0;
         plankCost = 0;
-        coalCost = 0;
+        coalCost  = 0;
+        StartBuild(housePrefab);
     }
 
-    public void SelectFurnace()
+public void SelectFurnace()
     {
-        StartBuild(furnacePrefab);
-
-        woodCost = 0;
+        woodCost  = 0;
         stoneCost = 10;
         plankCost = 0;
-        coalCost = 0;
+        coalCost  = 0;
+        StartBuild(furnacePrefab);
     }
 
-    public void SelectTurret()
+public void SelectTurret()
     {
-        StartBuild(turretPrefab);
-
-        woodCost = 10;
+        woodCost  = 10;
         stoneCost = 5;
         plankCost = 5;
-        coalCost = 0;
+        coalCost  = 0;
+        StartBuild(turretPrefab);
     }
 
-    public void SelectGoldForge()
+public void SelectGoldForge()
     {
-        StartBuild(goldForgePrefab);
-
-        woodCost = 0;
+        woodCost  = 0;
         stoneCost = 10;
         plankCost = 10;
-        coalCost = 10;
+        coalCost  = 10;
+        StartBuild(goldForgePrefab);
     }
+
+/// <summary>
+    /// Gọi từ BuildButtonUI khi player click nút xây dựng.
+    /// Nhận cost đúng từ Inspector của button đó, tránh sai lệch.
+    /// </summary>
+    public void SelectBuilding(GameObject prefab, int wood, int stone, int plank, int coal)
+    {
+        woodCost  = wood;
+        stoneCost = stone;
+        plankCost = plank;
+        coalCost  = coal;
+        StartBuild(prefab);
+        Debug.Log($"[BuildSystem] Bắt đầu xây: Wood={woodCost}, Stone={stoneCost}, Plank={plankCost}, Coal={coalCost}");
+    }
+
 
     void StartBuild(GameObject prefab)
     {
@@ -159,22 +167,37 @@ public class BuildSystem : MonoBehaviour
         HideCost();
     }
 
-    bool HasEnoughResources()
+bool HasEnoughResources()
     {
-        if (wood < woodCost) return false;
-        if (stone < stoneCost) return false;
-        if (plank < plankCost) return false;
-        if (coal < coalCost) return false;
+        if (InventoryManager.Instance == null)
+        {
+            Debug.LogWarning("[BuildSystem] InventoryManager.Instance is NULL!");
+            return false;
+        }
 
-        return true;
+        int wood  = InventoryManager.Instance.GetResourceAmount("Wood");
+        int stone = InventoryManager.Instance.GetResourceAmount("Stone");
+        int plank = InventoryManager.Instance.GetResourceAmount("Plank");
+        int coal  = InventoryManager.Instance.GetResourceAmount("Coal");
+
+        bool ok = wood >= woodCost && stone >= stoneCost && plank >= plankCost && coal >= coalCost;
+
+        if (!ok)
+        {
+            Debug.Log($"[BuildSystem] Không đủ tài nguyên: Wood={wood}/{woodCost}, Stone={stone}/{stoneCost}, Plank={plank}/{plankCost}, Coal={coal}/{coalCost}");
+        }
+
+        return ok;
     }
 
     void SpendResources()
     {
-        wood -= woodCost;
-        stone -= stoneCost;
-        plank -= plankCost;
-        coal -= coalCost;
+        if (InventoryManager.Instance == null) return;
+
+        if (woodCost  > 0) InventoryManager.Instance.RemoveResource("Wood",  woodCost);
+        if (stoneCost > 0) InventoryManager.Instance.RemoveResource("Stone", stoneCost);
+        if (plankCost > 0) InventoryManager.Instance.RemoveResource("Plank", plankCost);
+        if (coalCost  > 0) InventoryManager.Instance.RemoveResource("Coal",  coalCost);
     }
 
     void CancelBuild()
@@ -241,24 +264,5 @@ public class BuildSystem : MonoBehaviour
     {
         if (buildCostPanel != null)
             buildCostPanel.SetActive(false);
-    }
-    public bool HasWood(int amount)
-    {
-        return wood >= amount;
-    }
-
-    public bool HasStone(int amount)
-    {
-        return stone >= amount;
-    }
-
-    public bool HasPlank(int amount)
-    {
-        return plank >= amount;
-    }
-
-    public bool HasCoal(int amount)
-    {
-        return coal >= amount;
     }
 }

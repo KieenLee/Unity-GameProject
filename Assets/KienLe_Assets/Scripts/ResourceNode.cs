@@ -6,7 +6,8 @@ public enum ResourceType
     Stone,
     Coal,
     Gold,
-    BeeTroot
+    BeeTroot,
+    Plank
 }
 
 public class ResourceNode : MonoBehaviour

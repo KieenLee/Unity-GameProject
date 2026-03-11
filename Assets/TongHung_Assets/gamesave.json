@@ -4,5 +4,34 @@
         "currentHealth": 3000,
         "maxHealth": 3000
     },
-    "treasures": []
+    "treasures": [
+        {
+            "id": 3,
+            "isActive": true,
+            "posX": 3.3317184448242189,
+            "posY": 0.3311734199523926,
+            "isShowingPhase": true
+        },
+        {
+            "id": 1,
+            "isActive": true,
+            "posX": 2.1312484741210939,
+            "posY": 1.5606651306152344,
+            "isShowingPhase": true
+        },
+        {
+            "id": 2,
+            "isActive": true,
+            "posX": 4.898006439208984,
+            "posY": 0.737889289855957,
+            "isShowingPhase": true
+        },
+        {
+            "id": 4,
+            "isActive": true,
+            "posX": -1.5820889472961426,
+            "posY": 1.2305335998535157,
+            "isShowingPhase": true
+        }
+    ]
 }
