@@ -4793,6 +4793,11 @@ MonoBehaviour:
   playerMining: {fileID: 8300000, guid: 12f43a114f04bf4468891b73554b4107, type: 3}
   playerAttack: {fileID: 8300000, guid: e8b7cef74f8f6e14794c1950a555b6f3, type: 3}
   playerCutDown: {fileID: 8300000, guid: 3a78de1627f4eab4d8a345174e629910, type: 3}
+  House: {fileID: 8300000, guid: 88c5e081318bc774989f8dea988ae5fa, type: 3}
+  Furnance: {fileID: 8300000, guid: 2218782e9b87c5a4d9bde29067335ceb, type: 3}
+  Turret: {fileID: 8300000, guid: 529a59a373d3ac54d92934a163ce94ca, type: 3}
+  GoldForge: {fileID: 8300000, guid: d19f031a2052b664eadccc4746918385, type: 3}
+  Craft: {fileID: 8300000, guid: 1d0ccc8114612ae4685b8d23b8be21ea, type: 3}
 --- !u!1 &1887575992
 GameObject:
   m_ObjectHideFlags: 0

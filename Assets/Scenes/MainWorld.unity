@@ -5964,7 +5964,7 @@ MonoBehaviour:
     - {fileID: 954060915}
     - {fileID: 1333410545}
     - {fileID: 1230351771}
-  delayBetweenSpawns: 1400000014000000140000000a000000
+  delayBetweenSpawns: 3c0000003a000000320000002d000000
   intervalTime: 1
   maxIdIsland: -1
 --- !u!4 &89015264
@@ -7297,11 +7297,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9050975351467513564, guid: a10b7bf7119d2e64c8bd01e330fae15e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.07
+      value: -2.25
       objectReference: {fileID: 0}
     - target: {fileID: 9050975351467513564, guid: a10b7bf7119d2e64c8bd01e330fae15e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.17
+      value: 0.49
       objectReference: {fileID: 0}
     - target: {fileID: 9050975351467513564, guid: a10b7bf7119d2e64c8bd01e330fae15e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -20027,7 +20027,7 @@ MonoBehaviour:
   abyss: {fileID: 0}
   abysszone: {fileID: 1967016638}
   gateID: 2
-  requiredGold: 0
+  requiredGold: 5
   nextGate: {fileID: 1555085798}
   nextSpawner: {fileID: 1360503674}
   gateWin: {fileID: 0}
@@ -30652,7 +30652,7 @@ MonoBehaviour:
   abyss: {fileID: 0}
   abysszone: {fileID: 1098550815}
   gateID: 4
-  requiredGold: 0
+  requiredGold: 15
   nextGate: {fileID: 1776780218}
   nextSpawner: {fileID: 250346767}
   gateWin: {fileID: 0}
@@ -33864,7 +33864,7 @@ MonoBehaviour:
   abyss: {fileID: 934631370}
   abysszone: {fileID: 427659218}
   gateID: 3
-  requiredGold: 0
+  requiredGold: 10
   nextGate: {fileID: 1458327470}
   nextSpawner: {fileID: 1706869453}
   gateWin: {fileID: 0}
@@ -38239,7 +38239,7 @@ MonoBehaviour:
   abyss: {fileID: 0}
   abysszone: {fileID: 282126902}
   gateID: 5
-  requiredGold: 0
+  requiredGold: 30
   nextGate: {fileID: 0}
   nextSpawner: {fileID: 1331256044}
   gateWin: {fileID: 590657145}

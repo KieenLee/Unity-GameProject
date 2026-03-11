@@ -4,5 +4,24 @@
         "currentHealth": 3000,
         "maxHealth": 3000
     },
-    "treasures": []
+    "treasures": [],
+    "inventory": [
+        {
+            "itemName": "Stone",
+            "amount": 10
+        },
+        {
+            "itemName": "Coal",
+            "amount": 9
+        },
+        {
+            "itemName": "Wood",
+            "amount": 6
+        },
+        {
+            "itemName": "BeeTroot",
+            "amount": 2
+        }
+    ],
+    "buildings": []
 }

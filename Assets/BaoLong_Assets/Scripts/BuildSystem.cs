@@ -5,6 +5,8 @@ using TMPro;
 
 public class BuildSystem : MonoBehaviour
 {
+    public static BuildSystem Instance;
+    
     public GameObject housePrefab;
     public GameObject furnacePrefab;
     public GameObject turretPrefab;
@@ -17,6 +19,11 @@ public class BuildSystem : MonoBehaviour
     public Tilemap[] groundTilemaps;
 
     public GameObject trackingPrefab;
+
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+    }
 
     // ===== UI =====
     public GameObject buildCostPanel;
@@ -69,7 +76,15 @@ public class BuildSystem : MonoBehaviour
         {
             SpendResources();
 
-            Instantiate(buildingToBuild, mousePos, Quaternion.identity);
+            GameObject newBuilding = Instantiate(buildingToBuild, mousePos, Quaternion.identity);
+            
+            BuildingIdentifier identifier = newBuilding.GetComponent<BuildingIdentifier>();
+            if (identifier == null) identifier = newBuilding.AddComponent<BuildingIdentifier>();
+            
+            if (buildingToBuild == housePrefab) identifier.buildingType = BuildingType.House;
+            else if (buildingToBuild == furnacePrefab) identifier.buildingType = BuildingType.Furnace;
+            else if (buildingToBuild == turretPrefab) identifier.buildingType = BuildingType.Turret;
+            else if (buildingToBuild == goldForgePrefab) identifier.buildingType = BuildingType.GoldForge;
 
             Destroy(previewObject);
             Destroy(trackingObject);

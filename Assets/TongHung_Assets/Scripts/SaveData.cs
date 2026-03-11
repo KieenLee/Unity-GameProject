@@ -29,9 +29,27 @@ public class TreasureData
 }
 
 [System.Serializable]
+public class InventoryItemData
+{
+    public string itemName;
+    public int amount;
+}
+
+[System.Serializable]
+public class BuildingData
+{
+    public BuildingType buildingType;
+    public float posX;
+    public float posY;
+}
+
+[System.Serializable]
 public class GameData
 {
     public List<EnemyData> enemies = new List<EnemyData>();
     public GuardianData guardian;
     public List<TreasureData> treasures = new List<TreasureData>();
+    
+    public List<InventoryItemData> inventory = new List<InventoryItemData>();
+    public List<BuildingData> buildings = new List<BuildingData>();
 }
