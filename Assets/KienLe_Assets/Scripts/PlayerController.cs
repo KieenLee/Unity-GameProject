@@ -80,6 +80,18 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetFloat("moveSpeed", currentSpeed);
         }
+
+        if (isMoving && currentSpeed > 0 && AudioManager.Instance != null)
+        {
+            if (currentSpeed == sprintSpeed)
+                AudioManager.Instance.PlayPlayerRun();
+            else
+                AudioManager.Instance.PlayPlayerWalk();
+        }
+        else if (!isMoving && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopPlayerMovementSound();
+        }
     }
 
     void LoadPlayerPosition()

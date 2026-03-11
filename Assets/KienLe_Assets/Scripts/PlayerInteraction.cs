@@ -145,6 +145,15 @@ public class PlayerInteraction : MonoBehaviour
                         stats.SpendStamina(miningStaminaCostPerClick);
                         currentResourceNode.TakeDamage(miningDamagePerClick);
                         if (animator != null) animator.SetBool("isMining", true);
+                        
+                        if (AudioManager.Instance != null)
+                        {
+                            if (currentResourceNode.resourceType == ResourceType.Wood || currentResourceNode.resourceType == ResourceType.BeeTroot)
+                                AudioManager.Instance.PlayPlayerCutDown();
+                            else
+                                AudioManager.Instance.PlayPlayerMining();
+                        }
+                        
                         Debug.Log($"Mining {currentTarget.name}: HP {currentResourceNode.currentHealth:F1}");
                     }
                     else if (stats != null && stats.isExhausted)
@@ -159,7 +168,12 @@ public class PlayerInteraction : MonoBehaviour
                 if (stats != null && !stats.isExhausted)
                 {
                     stats.SpendStamina(attackStaminaCost);
-                    if (animator != null) animator.SetTrigger("isAttacking");
+                    if (animator != null)
+                    {
+                        animator.SetTrigger("isAttacking");
+                        AudioManager.Instance.PlayPlayerAttack();
+                    }
+                    
                     PerformAttack(stats.currentDamage);
                 }
             }

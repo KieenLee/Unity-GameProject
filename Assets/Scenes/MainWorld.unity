@@ -5964,7 +5964,7 @@ MonoBehaviour:
     - {fileID: 954060915}
     - {fileID: 1333410545}
     - {fileID: 1230351771}
-  delayBetweenSpawns: 1e0000001d0000001c0000001b000000
+  delayBetweenSpawns: 3c0000003a000000320000002d000000
   intervalTime: 1
   maxIdIsland: -1
 --- !u!4 &89015264
@@ -7297,11 +7297,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9050975351467513564, guid: a10b7bf7119d2e64c8bd01e330fae15e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.07
+      value: -2.25
       objectReference: {fileID: 0}
     - target: {fileID: 9050975351467513564, guid: a10b7bf7119d2e64c8bd01e330fae15e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.17
+      value: 0.49
       objectReference: {fileID: 0}
     - target: {fileID: 9050975351467513564, guid: a10b7bf7119d2e64c8bd01e330fae15e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -15906,7 +15906,7 @@ RectTransform:
   m_GameObject: {fileID: 663613339}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.6, y: 1.6, z: 1.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 600653535}
@@ -20027,7 +20027,7 @@ MonoBehaviour:
   abyss: {fileID: 0}
   abysszone: {fileID: 1967016638}
   gateID: 2
-  requiredGold: 0
+  requiredGold: 5
   nextGate: {fileID: 1555085798}
   nextSpawner: {fileID: 1360503674}
   gateWin: {fileID: 0}
@@ -21310,7 +21310,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Back
+  m_text: Home
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -29761,14 +29761,14 @@ RectTransform:
   m_GameObject: {fileID: 1391277525}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 294077520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 262}
+  m_AnchoredPosition: {x: 0, y: 88}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1391277527
@@ -30652,7 +30652,7 @@ MonoBehaviour:
   abyss: {fileID: 0}
   abysszone: {fileID: 1098550815}
   gateID: 4
-  requiredGold: 0
+  requiredGold: 15
   nextGate: {fileID: 1776780218}
   nextSpawner: {fileID: 250346767}
   gateWin: {fileID: 0}
@@ -33528,7 +33528,7 @@ RectTransform:
   m_GameObject: {fileID: 1543387245}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.6, y: 1.6, z: 1.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 674160637}
@@ -33864,7 +33864,7 @@ MonoBehaviour:
   abyss: {fileID: 934631370}
   abysszone: {fileID: 427659218}
   gateID: 3
-  requiredGold: 0
+  requiredGold: 10
   nextGate: {fileID: 1458327470}
   nextSpawner: {fileID: 1706869453}
   gateWin: {fileID: 0}
@@ -34471,14 +34471,14 @@ RectTransform:
   m_GameObject: {fileID: 1603469153}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 294077520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 262}
+  m_AnchoredPosition: {x: 0, y: 153}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1603469155
@@ -35244,7 +35244,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Back
+  m_text: Home
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -36400,7 +36400,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 663613340}
         m_TargetAssemblyTypeName: LoseManager, Assembly-CSharp
-        m_MethodName: Home
+        m_MethodName: HomeLose
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -36845,7 +36845,7 @@ RectTransform:
   m_GameObject: {fileID: 1666820815}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.6, y: 1.6, z: 1.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1250898890}
@@ -38239,7 +38239,7 @@ MonoBehaviour:
   abyss: {fileID: 0}
   abysszone: {fileID: 282126902}
   gateID: 5
-  requiredGold: 0
+  requiredGold: 30
   nextGate: {fileID: 0}
   nextSpawner: {fileID: 1331256044}
   gateWin: {fileID: 590657145}
@@ -39183,7 +39183,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1666820816}
         m_TargetAssemblyTypeName: WinManager, Assembly-CSharp
-        m_MethodName: Home
+        m_MethodName: HomeWin
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

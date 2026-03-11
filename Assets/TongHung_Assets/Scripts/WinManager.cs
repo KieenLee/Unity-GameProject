@@ -49,7 +49,14 @@ public class WinManager : MonoBehaviour
         Time.timeScale = 1;
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
-    
+
+    public void HomeWin() 
+    {
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    }
+
     void SaveAllData()
     {
         PlayerController player = FindObjectOfType<PlayerController>();

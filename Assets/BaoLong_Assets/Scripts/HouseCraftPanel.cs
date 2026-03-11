@@ -53,11 +53,13 @@ public class HouseCraftPanel : MonoBehaviour
     {
         RefreshUI();
         if (panel != null) panel.SetActive(true);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayHouse();
     }
 
     public void HidePanel()
     {
         if (panel != null) panel.SetActive(false);
+        if (AudioManager.Instance != null) AudioManager.Instance.StopBuildingLoop();
     }
 
     private void RefreshUI()

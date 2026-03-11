@@ -1,6 +1,7 @@
 using System.IO;
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class SaveSystem : MonoBehaviour
 {
@@ -88,6 +89,28 @@ public class SaveSystem : MonoBehaviour
             }
         }
 
+        // --- Save Inventory ---
+        if (InventoryManager.Instance != null)
+        {
+            Dictionary<string, int> currentInv = InventoryManager.Instance.GetAllResources();
+            foreach (var kvp in currentInv)
+            {
+                data.inventory.Add(new InventoryItemData { itemName = kvp.Key, amount = kvp.Value });
+            }
+        }
+
+        // --- Save Buildings ---
+        BuildingIdentifier[] buildings = FindObjectsOfType<BuildingIdentifier>();
+        foreach (var building in buildings)
+        {
+            data.buildings.Add(new BuildingData
+            {
+                buildingType = building.buildingType,
+                posX = building.transform.position.x,
+                posY = building.transform.position.y
+            });
+        }
+
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(saveFilePath, json);
         Debug.Log("Game saved to: " + saveFilePath);
@@ -151,6 +174,43 @@ public class SaveSystem : MonoBehaviour
                         state.LoadState(treasureData);
                     }
                     break;
+                }
+            }
+        }
+
+        // --- Load Inventory ---
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.ClearInventory();
+            foreach (var item in data.inventory)
+            {
+                InventoryManager.Instance.SetResource(item.itemName, item.amount);
+            }
+        }
+
+        // --- Load Buildings ---
+        BuildingIdentifier[] existingBuildings = FindObjectsOfType<BuildingIdentifier>();
+        foreach (var building in existingBuildings)
+        {
+            Destroy(building.gameObject);
+        }
+
+        if (BuildSystem.Instance != null)
+        {
+            foreach (var bData in data.buildings)
+            {
+                GameObject prefabToSpawn = null;
+                if (bData.buildingType == BuildingType.House) prefabToSpawn = BuildSystem.Instance.housePrefab;
+                else if (bData.buildingType == BuildingType.Furnace) prefabToSpawn = BuildSystem.Instance.furnacePrefab;
+                else if (bData.buildingType == BuildingType.Turret) prefabToSpawn = BuildSystem.Instance.turretPrefab;
+                else if (bData.buildingType == BuildingType.GoldForge) prefabToSpawn = BuildSystem.Instance.goldForgePrefab;
+
+                if (prefabToSpawn != null)
+                {
+                    GameObject b = Instantiate(prefabToSpawn, new Vector3(bData.posX, bData.posY, 0), Quaternion.identity);
+                    BuildingIdentifier identifier = b.GetComponent<BuildingIdentifier>();
+                    if (identifier == null) identifier = b.AddComponent<BuildingIdentifier>();
+                    identifier.buildingType = bData.buildingType;
                 }
             }
         }

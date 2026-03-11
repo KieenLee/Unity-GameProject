@@ -53,11 +53,13 @@ public class FurnaceCraftPanel : MonoBehaviour
     {
         RefreshUI();
         if (panel != null) panel.SetActive(true);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayFurnance();
     }
 
     public void HidePanel()
     {
         if (panel != null) panel.SetActive(false);
+        if (AudioManager.Instance != null) AudioManager.Instance.StopBuildingLoop();
     }
 
     private void RefreshUI()
