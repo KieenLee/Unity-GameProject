@@ -54,6 +54,10 @@ public class InventoryManager : MonoBehaviour
 
         Debug.Log($"Inventory: {name} = {resources[name]}");
         onInventoryChanged?.Invoke();
+
+        // Notify QuestManager realtime
+        if (QuestManager.Instance != null)
+            QuestManager.Instance.OnResourceCollected(name, resources[name]);
     }
 
     public int GetResourceAmount(string name)

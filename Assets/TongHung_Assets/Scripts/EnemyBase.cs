@@ -129,6 +129,11 @@ public class EnemyBase : MonoBehaviour
         Debug.Log("Enemy Died");
         agent.isStopped = true;
         animator.SetTrigger("death");
-        Destroy(gameObject,2f);
+
+        // Notify QuestManager
+        if (QuestManager.Instance != null)
+            QuestManager.Instance.OnEnemyKilled();
+
+        Destroy(gameObject, 2f);
     }
 }

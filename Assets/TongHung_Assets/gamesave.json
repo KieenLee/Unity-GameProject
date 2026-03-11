@@ -5,6 +5,27 @@
         "maxHealth": 3000
     },
     "treasures": [],
-    "inventory": [],
+    "inventory": [
+        {
+            "itemName": "Wood",
+            "amount": 40
+        },
+        {
+            "itemName": "Stone",
+            "amount": 40
+        },
+        {
+            "itemName": "Coal",
+            "amount": 40
+        },
+        {
+            "itemName": "Plank",
+            "amount": 40
+        },
+        {
+            "itemName": "Gold",
+            "amount": 180
+        }
+    ],
     "buildings": []
 }

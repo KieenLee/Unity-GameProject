@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
     SpriteRenderer sr;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float sprintSpeed = 10f;
+    private float baseSpeed;
+    private float baseSprint;
     Vector2 moveInput;
     Animator animator;
 
@@ -25,6 +27,8 @@ public class PlayerController : MonoBehaviour
         stats = GetComponent<PlayerStats>();
         animator = GetComponent<Animator>();
 
+        baseSpeed  = moveSpeed;
+        baseSprint = sprintSpeed;
         startPosition = transform.position;
     }
 
@@ -129,5 +133,12 @@ public class PlayerController : MonoBehaviour
         {
             SavePlayerPosition();
         }
+    }
+
+    // Called by UpgradeManager to apply speed bonus
+    public void ApplySpeedUpgrade(float bonus)
+    {
+        moveSpeed  = baseSpeed  + bonus;
+        sprintSpeed = baseSprint + bonus;
     }
 }
