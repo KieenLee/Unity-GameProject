@@ -4781,10 +4781,18 @@ MonoBehaviour:
   sfxAudioSource: {fileID: 1802087070}
   musicClip: {fileID: 8300000, guid: ef7338aa3c2da144d886d2d0e98369af, type: 3}
   clickClip: {fileID: 8300000, guid: 7e2545fc81f9a424284866110b59b9ef, type: 3}
-  attackClip: {fileID: 8300000, guid: c5b17e6618371194496473fdd5e8c3df, type: 3}
+  enemyattackClip: {fileID: 8300000, guid: c5b17e6618371194496473fdd5e8c3df, type: 3}
   winClip: {fileID: 8300000, guid: 49a608287c9b26245ba299df3e0dcb80, type: 3}
   loseClip: {fileID: 8300000, guid: a622e5530c80e1944afa30ae8eec632a, type: 3}
   collectClip: {fileID: 8300000, guid: 127664fcf1c6bcf418ffa4cc790960f9, type: 3}
+  playerWalk: {fileID: 8300000, guid: 4c35e8e78d522b6489aa02a9e00f4422, type: 3}
+  playerRun: {fileID: 8300000, guid: 2ca9fc4e0cc9d734093111126f3bceb4, type: 3}
+  playerPickup: {fileID: 8300000, guid: 8c8249fece8091f47b34e36c65878ea6, type: 3}
+  playerDeath: {fileID: 8300000, guid: a0bdfa0d41c0a194fbfaf5d2addca111, type: 3}
+  playerHurt: {fileID: 8300000, guid: 760a06d911a0d6140995f3470f725df0, type: 3}
+  playerMining: {fileID: 8300000, guid: 12f43a114f04bf4468891b73554b4107, type: 3}
+  playerAttack: {fileID: 8300000, guid: e8b7cef74f8f6e14794c1950a555b6f3, type: 3}
+  playerCutDown: {fileID: 8300000, guid: 3a78de1627f4eab4d8a345174e629910, type: 3}
 --- !u!1 &1887575992
 GameObject:
   m_ObjectHideFlags: 0

@@ -63,6 +63,7 @@ public class CollectibleItem : MonoBehaviour
             InventoryManager.Instance.AddResource(itemName, amount);
         }
         
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayPlayerPickup();
         Debug.Log($"Collected {amount} {itemName}");
         Destroy(gameObject);
     }
