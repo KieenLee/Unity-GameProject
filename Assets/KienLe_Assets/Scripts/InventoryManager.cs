@@ -25,9 +25,8 @@ public class InventoryManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
-        else
+        else if (Instance != this)
         {
             Destroy(gameObject);
         }
@@ -102,5 +101,24 @@ public class InventoryManager : MonoBehaviour
     public Dictionary<string, int> GetAllResources()
     {
         return new Dictionary<string, int>(resources);
+    }
+    
+    public void ClearInventory()
+    {
+        resources.Clear();
+        onInventoryChanged?.Invoke();
+    }
+    
+    public void SetResource(string name, int amount)
+    {
+        if (resources.ContainsKey(name))
+        {
+            resources[name] = amount;
+        }
+        else
+        {
+            resources.Add(name, amount);
+        }
+        onInventoryChanged?.Invoke();
     }
 }

@@ -84,6 +84,7 @@ public class PlayerStats : MonoBehaviour
     public void TakeDamage(float amount)
     {
         currentHP -= amount;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayPlayerHurt();
         if (currentHP <= 0)
         {
             currentHP = 0;
@@ -95,7 +96,8 @@ public class PlayerStats : MonoBehaviour
     {
         Debug.Log("Player has died!");
         if (animator != null) animator.SetTrigger("isDead");
-        
+        AudioManager.Instance.PlayPlayerDeath();
+
         if (InGameUiManager.Instance != null)
         {
             InGameUiManager.Instance.ShowLose();

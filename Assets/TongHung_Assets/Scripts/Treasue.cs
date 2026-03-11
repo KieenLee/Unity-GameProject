@@ -40,7 +40,7 @@ public class Treasue : MonoBehaviour
                 treasuleModel.SetActive(false);
                 state.isActive = false;
                 state.isShowingPhase = false;
-                yield return new WaitForSeconds(10);
+                yield return new WaitForSeconds(61);
             }
             else
             {
@@ -50,7 +50,7 @@ public class Treasue : MonoBehaviour
         }
         else
         {
-            yield return new WaitForSeconds(5);
+            yield return new WaitForSeconds(10);
         }
 
         while (true)
@@ -65,7 +65,7 @@ public class Treasue : MonoBehaviour
             treasuleModel.SetActive(false);
             state.isActive = false;
             state.isShowingPhase = false;
-            yield return new WaitForSeconds(10);
+            yield return new WaitForSeconds(61);
         }
     }
 
