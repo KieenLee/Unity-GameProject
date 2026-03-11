@@ -8028,37 +8028,37 @@ MonoBehaviour:
   groundTilemap: {fileID: 2106228124}
   resources:
   - prefab: {fileID: 1880918595}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 256
     currentAmount: 0
   - prefab: {fileID: 836812770}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 128
     currentAmount: 0
   - prefab: {fileID: 1299910454}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
     currentAmount: 0
   - prefab: {fileID: 581899930}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
@@ -12520,8 +12520,8 @@ MonoBehaviour:
   - prefab: {fileID: 1880918595}
     maxAmount: 10
     respawnTime: 1
-    checkRadius: 0
-    minSpacing: 3
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 256
@@ -12529,8 +12529,8 @@ MonoBehaviour:
   - prefab: {fileID: 836812770}
     maxAmount: 10
     respawnTime: 1
-    checkRadius: 0
-    minSpacing: 3
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 128
@@ -12538,8 +12538,8 @@ MonoBehaviour:
   - prefab: {fileID: 1299910454}
     maxAmount: 10
     respawnTime: 1
-    checkRadius: 0
-    minSpacing: 3
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
@@ -12547,8 +12547,8 @@ MonoBehaviour:
   - prefab: {fileID: 581899930}
     maxAmount: 10
     respawnTime: 1
-    checkRadius: 0
-    minSpacing: 3
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
@@ -20031,7 +20031,7 @@ MonoBehaviour:
   nextGate: {fileID: 1555085798}
   nextSpawner: {fileID: 1360503674}
   gateWin: {fileID: 0}
-  previousGate: {fileID: 0}
+  previousGate: {fileID: 823029586}
 --- !u!61 &823029590
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -29562,37 +29562,37 @@ MonoBehaviour:
   groundTilemap: {fileID: 817009042}
   resources:
   - prefab: {fileID: 1880918595}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 256
     currentAmount: 0
   - prefab: {fileID: 836812770}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 128
     currentAmount: 0
   - prefab: {fileID: 1299910454}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
     currentAmount: 0
   - prefab: {fileID: 581899930}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
@@ -30656,7 +30656,7 @@ MonoBehaviour:
   nextGate: {fileID: 1776780218}
   nextSpawner: {fileID: 250346767}
   gateWin: {fileID: 0}
-  previousGate: {fileID: 1555085798}
+  previousGate: {fileID: 1458327470}
 --- !u!61 &1458327474
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -33868,7 +33868,7 @@ MonoBehaviour:
   nextGate: {fileID: 1458327470}
   nextSpawner: {fileID: 1706869453}
   gateWin: {fileID: 0}
-  previousGate: {fileID: 823029586}
+  previousGate: {fileID: 1555085798}
 --- !u!1 &1558059837
 GameObject:
   m_ObjectHideFlags: 0
@@ -37294,37 +37294,37 @@ MonoBehaviour:
   groundTilemap: {fileID: 1508798974}
   resources:
   - prefab: {fileID: 1880918595}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 256
     currentAmount: 0
   - prefab: {fileID: 836812770}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 128
     currentAmount: 0
   - prefab: {fileID: 1299910454}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
     currentAmount: 0
   - prefab: {fileID: 581899930}
-    maxAmount: 5
+    maxAmount: 10
     respawnTime: 10
-    checkRadius: 0
-    minSpacing: 2
+    checkRadius: 0.4
+    minSpacing: 1.5
     checkLayer:
       serializedVersion: 2
       m_Bits: 1024
@@ -38243,7 +38243,7 @@ MonoBehaviour:
   nextGate: {fileID: 0}
   nextSpawner: {fileID: 1331256044}
   gateWin: {fileID: 590657145}
-  previousGate: {fileID: 1458327470}
+  previousGate: {fileID: 1776780218}
 --- !u!61 &1776780222
 BoxCollider2D:
   m_ObjectHideFlags: 0

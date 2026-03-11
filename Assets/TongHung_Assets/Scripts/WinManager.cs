@@ -6,7 +6,14 @@ public class WinManager : MonoBehaviour
 {
     public void OnEnable()
     {
-        AudioManager.Instance.PlayWinSound();
+        // Dừng toàn bộ audio gameplay trước khi hiện bảng Win
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopMusic();
+            AudioManager.Instance.StopBuildingLoop();
+            AudioManager.Instance.StopPlayerMovementSound();
+            AudioManager.Instance.PlayWinSound();
+        }
         Time.timeScale = 0;
     }
     
@@ -46,6 +53,7 @@ public class WinManager : MonoBehaviour
     {
         Debug.Log("Home button clicked");
         SaveAllData();
+        StopAllAudio();
         Time.timeScale = 1;
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
@@ -54,7 +62,17 @@ public class WinManager : MonoBehaviour
     {
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
+        StopAllAudio();
+        Time.timeScale = 1;
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    }
+
+    private void StopAllAudio()
+    {
+        if (AudioManager.Instance == null) return;
+        AudioManager.Instance.StopMusic();
+        AudioManager.Instance.StopBuildingLoop();
+        AudioManager.Instance.StopPlayerMovementSound();
     }
 
     void SaveAllData()

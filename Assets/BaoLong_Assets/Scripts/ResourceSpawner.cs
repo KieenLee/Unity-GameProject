@@ -23,6 +23,7 @@ public class ResourceSpawner : MonoBehaviour
     public List<Resource> resources = new List<Resource>();
 
     private List<Vector3> spawnPositions = new List<Vector3>();
+    private LayerMask combinedLayerMask;
 
     void Start()
     {
@@ -34,12 +35,25 @@ public class ResourceSpawner : MonoBehaviour
 
         groundTilemap.CompressBounds();
         GetSpawnPositions();
+        CalculateCombinedLayerMask();
 
         foreach (Resource r in resources)
         {
             if (r != null)
             {
                 SpawnInitial(r);
+            }
+        }
+    }
+
+    void CalculateCombinedLayerMask()
+    {
+        combinedLayerMask = 0;
+        foreach (Resource r in resources)
+        {
+            if (r != null)
+            {
+                combinedLayerMask |= r.checkLayer;
             }
         }
     }
@@ -90,12 +104,19 @@ public class ResourceSpawner : MonoBehaviour
 
             availablePositions.RemoveAt(index);
 
-            // Tăng bán kính kiểm tra dựa trên minSpacing để tránh spoin gần nhau
-            Collider2D hit = Physics2D.OverlapCircle(pos, r.minSpacing, r.checkLayer);
+            // Sử dụng combinedLayerMask để kiểm tra tất cả các loại tài nguyên/vật thể khác
+            // 1. Kiểm tra mọc đè vật thể hiện có
+            Collider2D obstacleHit = Physics2D.OverlapCircle(pos, r.checkRadius, combinedLayerMask);
+            if (obstacleHit != null) continue;
 
-            if (hit != null) continue;
+            // 2. Kiểm tra khoảng cách an toàn (dùng minSpacing của chính nó)
+            Collider2D distanceHit = Physics2D.OverlapCircle(pos, r.minSpacing, combinedLayerMask);
+            if (distanceHit != null) continue;
 
             GameObject obj = Instantiate(r.prefab, pos, Quaternion.identity);
+
+            // QUAN TRỌNG: Đồng bộ hóa biến đổi vật lý ngay lập tức để vòng lặp tiếp theo có thể nhận diện vật thể này
+            Physics2D.SyncTransforms();
 
             ResourceNode node = obj.GetComponent<ResourceNode>();
 
