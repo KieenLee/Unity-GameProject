@@ -126,7 +126,7 @@ public class PlayerHUD : MonoBehaviour
             
             // Ensure local position Z is zeroed out to prevent Z-fighting or clipping in canvas
             slotObj.transform.localPosition = new Vector3(slotObj.transform.localPosition.x, slotObj.transform.localPosition.y, 0f);
-            slotObj.transform.localScale = Vector3.one;
+            slotObj.transform.localScale = slotPrefab.transform.localScale; // Giữ nguyên scale của prefab thay vì force 1.0
 
             InventorySlot slot = slotObj.GetComponent<InventorySlot>();
             if (slot != null)
