@@ -21,8 +21,14 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip playerMining;
     [SerializeField] private AudioClip playerAttack;
     [SerializeField] private AudioClip playerCutDown;
+    [SerializeField] private AudioClip House;
+    [SerializeField] private AudioClip Furnance;
+    [SerializeField] private AudioClip Turret;
+    [SerializeField] private AudioClip GoldForge;
+    [SerializeField] private AudioClip Craft;
 
     private AudioSource footstepSource;
+    private AudioSource buildingLoopSource;
 
     void Awake()
     {
@@ -38,6 +44,10 @@ public class AudioManager : MonoBehaviour
             footstepSource = gameObject.AddComponent<AudioSource>();
             footstepSource.loop = true;
             footstepSource.playOnAwake = false;
+
+            buildingLoopSource = gameObject.AddComponent<AudioSource>();
+            buildingLoopSource.loop = true;
+            buildingLoopSource.playOnAwake = false;
         }
     }
     void Start()
@@ -144,6 +154,39 @@ public class AudioManager : MonoBehaviour
     public void PlayPlayerCutDown()
     {
         sfxAudioSource.PlayOneShot(playerCutDown);
+    }
+    //Building Sound Effects
+    public void PlayHouse()
+    {
+        if (buildingLoopSource == null) return;
+        buildingLoopSource.clip = House;
+        if (!buildingLoopSource.isPlaying) buildingLoopSource.Play();
+    }
+    public void PlayFurnance()
+    {
+        if (buildingLoopSource == null) return;
+        buildingLoopSource.clip = Furnance;
+        if (!buildingLoopSource.isPlaying) buildingLoopSource.Play();
+    }
+    public void PlayGoldForge()
+    {
+        if (buildingLoopSource == null) return;
+        buildingLoopSource.clip = GoldForge;
+        if (!buildingLoopSource.isPlaying) buildingLoopSource.Play();
+    }
+    public void StopBuildingLoop()
+    {
+        if (buildingLoopSource != null) buildingLoopSource.Stop();
+    }
+
+    public void PlayTurret()
+    {
+        sfxAudioSource.PlayOneShot(Turret);
+    }
+    
+    public void PlayCraft()
+    {
+        sfxAudioSource.PlayOneShot(Craft);
     }
 
     // Update is called once per frame

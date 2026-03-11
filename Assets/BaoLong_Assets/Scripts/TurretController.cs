@@ -106,6 +106,8 @@ public class TurretController : MonoBehaviour
             currentTarget.TakeDamage(damage);
             Debug.Log($"Turret hit {currentTarget.name} for {damage} damage (Instant).");
         }
+
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayTurret();
     }
 
     // Vẽ tầm bắn trong Scene View để dễ debug

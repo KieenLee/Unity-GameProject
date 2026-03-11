@@ -78,6 +78,8 @@ public class BuildSystem : MonoBehaviour
 
             GameObject newBuilding = Instantiate(buildingToBuild, mousePos, Quaternion.identity);
             
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayCraft();
+            
             BuildingIdentifier identifier = newBuilding.GetComponent<BuildingIdentifier>();
             if (identifier == null) identifier = newBuilding.AddComponent<BuildingIdentifier>();
             

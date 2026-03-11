@@ -7,21 +7,46 @@
     "treasures": [],
     "inventory": [
         {
+            "itemName": "Wood",
+            "amount": 28
+        },
+        {
             "itemName": "Stone",
-            "amount": 10
+            "amount": 25
         },
         {
             "itemName": "Coal",
-            "amount": 9
+            "amount": 39
         },
         {
-            "itemName": "Wood",
-            "amount": 6
+            "itemName": "Plank",
+            "amount": 25
         },
         {
-            "itemName": "BeeTroot",
-            "amount": 2
+            "itemName": "Gold",
+            "amount": 40
         }
     ],
-    "buildings": []
+    "buildings": [
+        {
+            "buildingType": 0,
+            "posX": 1.0,
+            "posY": 6.0
+        },
+        {
+            "buildingType": 3,
+            "posX": 3.0,
+            "posY": 4.0
+        },
+        {
+            "buildingType": 2,
+            "posX": 0.0,
+            "posY": 4.0
+        },
+        {
+            "buildingType": 1,
+            "posX": -1.0,
+            "posY": 5.0
+        }
+    ]
 }
