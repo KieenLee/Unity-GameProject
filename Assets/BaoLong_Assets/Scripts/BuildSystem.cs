@@ -81,7 +81,7 @@ public class BuildSystem : MonoBehaviour
             HideCost();
         }
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.B))
         {
             CancelBuild();
         }

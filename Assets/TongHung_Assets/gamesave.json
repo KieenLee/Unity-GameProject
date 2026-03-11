@@ -1,8 +1,37 @@
 {
     "enemies": [],
     "guardian": {
-        "currentHealth": 0,
-        "maxHealth": 0
+        "currentHealth": 3000,
+        "maxHealth": 3000
     },
-    "treasures": []
+    "treasures": [
+        {
+            "id": 3,
+            "isActive": false,
+            "posX": 0.09624195098876953,
+            "posY": 3.7882423400878908,
+            "isShowingPhase": false
+        },
+        {
+            "id": 1,
+            "isActive": false,
+            "posX": 4.742159843444824,
+            "posY": -1.5588874816894532,
+            "isShowingPhase": false
+        },
+        {
+            "id": 2,
+            "isActive": false,
+            "posX": 4.277856349945068,
+            "posY": 4.072690963745117,
+            "isShowingPhase": false
+        },
+        {
+            "id": 4,
+            "isActive": true,
+            "posX": -4.475000381469727,
+            "posY": -1.0301203727722169,
+            "isShowingPhase": true
+        }
+    ]
 }

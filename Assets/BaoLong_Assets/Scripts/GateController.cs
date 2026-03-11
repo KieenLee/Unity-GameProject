@@ -16,6 +16,8 @@ public class GateController : MonoBehaviour
 
     public GameObject nextGate;
     public GameObject nextSpawner;
+    public GameObject gateWin;
+    public GameObject previousGate;
     
 
     private bool playerNear = false;
@@ -40,6 +42,12 @@ public class GateController : MonoBehaviour
 
             if (nextSpawner != null)
                 nextSpawner.SetActive(true);
+
+            if (gateWin != null)
+                gateWin.SetActive(true);
+
+            if (previousGate != null)
+                previousGate.SetActive(false);
 
             opened = true;
 
@@ -73,6 +81,7 @@ public class GateController : MonoBehaviour
             int currentGold = InventoryManager.Instance.GetResourceAmount("Gold");
             if (currentGold >= requiredGold)
             {
+                Debug.Log($"[GateController] Unlocking Gate {gateID}. gateWin is {(gateWin != null ? "ASSIGNED" : "NULL")}");
                 InventoryManager.Instance.RemoveResource("Gold", requiredGold);
                 OpenGate();
                 
@@ -117,6 +126,18 @@ public class GateController : MonoBehaviour
         if (nextSpawner != null)
             nextSpawner.SetActive(true);
 
+        if (gateWin != null)
+        {
+            Debug.Log($"[GateController] Setting gateWin ACTIVE for Gate {gateID}");
+            gateWin.SetActive(true);
+        }
+
+        // Tắt cổng trước đó nếu có
+        if (previousGate != null)
+        {
+            Debug.Log($"[GateController] Deactivating previous gate for Gate {gateID}");
+            previousGate.SetActive(false);
+        }
 
         opened = true;
 

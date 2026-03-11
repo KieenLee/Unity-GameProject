@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b1d9605b72667a488936aab1af2ff86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemName: Rock
+  itemName: Stone
   amount: 1
   pickupDistance: 2
   moveSpeed: 5

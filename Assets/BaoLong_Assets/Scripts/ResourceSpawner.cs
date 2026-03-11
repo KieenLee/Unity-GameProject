@@ -14,6 +14,7 @@ public class ResourceSpawner : MonoBehaviour
         public int maxAmount = 25;
         public float respawnTime = 10f;
         public float checkRadius = 0.4f;
+        public float minSpacing = 1.5f;
         public LayerMask checkLayer;
 
         [HideInInspector] public int currentAmount = 0;
@@ -89,7 +90,8 @@ public class ResourceSpawner : MonoBehaviour
 
             availablePositions.RemoveAt(index);
 
-            Collider2D hit = Physics2D.OverlapCircle(pos, r.checkRadius, r.checkLayer);
+            // Tăng bán kính kiểm tra dựa trên minSpacing để tránh spoin gần nhau
+            Collider2D hit = Physics2D.OverlapCircle(pos, r.minSpacing, r.checkLayer);
 
             if (hit != null) continue;
 

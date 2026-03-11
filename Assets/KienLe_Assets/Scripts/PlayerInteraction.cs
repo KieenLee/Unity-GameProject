@@ -200,7 +200,22 @@ public class PlayerInteraction : MonoBehaviour
                     }
                     else
                     {
-                        Debug.Log("Opening Building UI: " + currentTarget.name);
+                        // Kiểm tra xem có phải GoldForge không (có script GoldForgeInteract)
+                        GoldForgeInteract goldForgeInteract = currentTarget.GetComponent<GoldForgeInteract>();
+                        if (goldForgeInteract == null)
+                            goldForgeInteract = currentTarget.GetComponentInParent<GoldForgeInteract>();
+
+                        if (goldForgeInteract != null && GoldForgeCraftPanel.Instance != null)
+                        {
+                            if (GoldForgeCraftPanel.Instance.IsPanelActive())
+                                GoldForgeCraftPanel.Instance.HidePanel();
+                            else
+                                GoldForgeCraftPanel.Instance.ShowPanel();
+                        }
+                        else
+                        {
+                            Debug.Log("Opening Building UI: " + currentTarget.name);
+                        }
                     }
                 }
             }
