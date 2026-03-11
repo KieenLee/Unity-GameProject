@@ -96,7 +96,7 @@ public class PlayerStats : MonoBehaviour
     {
         Debug.Log("Player has died!");
         if (animator != null) animator.SetTrigger("isDead");
-        AudioManager.Instance.PlayPlayerDeath();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayPlayerDeath();
 
         if (InGameUiManager.Instance != null)
         {

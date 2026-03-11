@@ -171,7 +171,7 @@ public class PlayerInteraction : MonoBehaviour
                     if (animator != null)
                     {
                         animator.SetTrigger("isAttacking");
-                        AudioManager.Instance.PlayPlayerAttack();
+                        if (AudioManager.Instance != null) AudioManager.Instance.PlayPlayerAttack();
                     }
                     
                     PerformAttack(stats.currentDamage);

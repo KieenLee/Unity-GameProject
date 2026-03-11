@@ -1,30 +1,53 @@
 {
-    "enemies": [],
+    "enemies": [
+        {
+            "prefabName": "Potato Enemy",
+            "posX": 2.80458927154541,
+            "posY": -0.33268359303474429,
+            "currentHealth": 90,
+            "maxHealth": 90
+        }
+    ],
     "guardian": {
-        "currentHealth": 3000,
+        "currentHealth": 2704,
         "maxHealth": 3000
     },
-    "treasures": [],
+    "treasures": [
+        {
+            "id": 1,
+            "isActive": false,
+            "posX": 0.13856840133666993,
+            "posY": 0.7161073684692383,
+            "isShowingPhase": false
+        },
+        {
+            "id": 2,
+            "isActive": false,
+            "posX": 2.335163116455078,
+            "posY": 1.6669690608978272,
+            "isShowingPhase": false
+        }
+    ],
     "inventory": [
         {
             "itemName": "Wood",
-            "amount": 40
+            "amount": 630
         },
         {
             "itemName": "Stone",
-            "amount": 40
+            "amount": 630
         },
         {
             "itemName": "Coal",
-            "amount": 40
+            "amount": 630
         },
         {
             "itemName": "Plank",
-            "amount": 40
+            "amount": 630
         },
         {
             "itemName": "Gold",
-            "amount": 180
+            "amount": 235
         }
     ],
     "buildings": []
