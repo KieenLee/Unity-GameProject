@@ -32,6 +32,17 @@ public class PlayerHUD : MonoBehaviour
         {
             playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerStats>();
         }
+
+        // Register inventory event here (after all Awake() calls have run)
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.onInventoryChanged += UpdateInventoryUI;
+            Debug.Log("[PlayerHUD] Subscribed to InventoryManager.onInventoryChanged");
+        }
+        else
+        {
+            Debug.LogError("[PlayerHUD] InventoryManager.Instance is NULL in Start! Make sure InventoryManager exists in the scene.");
+        }
     }
 
     void Update()
@@ -62,10 +73,8 @@ public class PlayerHUD : MonoBehaviour
 
     private void OnEnable()
     {
-        if (InventoryManager.Instance != null)
-        {
-            InventoryManager.Instance.onInventoryChanged += UpdateInventoryUI;
-        }
+        // Intentionally empty: registration happens in Start() after all Awake() calls complete.
+        // This avoids a race condition where InventoryManager.Instance is not yet set.
     }
 
     private void OnDisable()
@@ -92,7 +101,16 @@ public class PlayerHUD : MonoBehaviour
         }
 
         // Task 5: Graphical UI Update
-        if (slotPrefab == null || slotContainer == null) return;
+        if (slotPrefab == null)
+        {
+            Debug.LogError("[PlayerHUD] slotPrefab is NULL! Please assign SlotItem prefab in Inspector.");
+            return;
+        }
+        if (slotContainer == null)
+        {
+            Debug.LogError("[PlayerHUD] slotContainer is NULL! Please assign the Grid/Container Transform in Inspector.");
+            return;
+        }
 
         // Xóa sạch tất cả các ô cũ (bao gồm cả ô mẫu nếu còn sót lại)
         foreach (Transform child in slotContainer)
@@ -103,7 +121,13 @@ public class PlayerHUD : MonoBehaviour
 
         foreach (var pair in InventoryManager.Instance.GetAllResources())
         {
-            GameObject slotObj = Instantiate(slotPrefab, slotContainer);
+            // Set `worldPositionStays` to false so it correctly matches the parent's RectTransform scale and rotation
+            GameObject slotObj = Instantiate(slotPrefab, slotContainer, false);
+            
+            // Ensure local position Z is zeroed out to prevent Z-fighting or clipping in canvas
+            slotObj.transform.localPosition = new Vector3(slotObj.transform.localPosition.x, slotObj.transform.localPosition.y, 0f);
+            slotObj.transform.localScale = Vector3.one;
+
             InventorySlot slot = slotObj.GetComponent<InventorySlot>();
             if (slot != null)
             {

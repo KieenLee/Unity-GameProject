@@ -71,8 +71,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 1811212065, guid: 4b51345ffbd8b8e4fbe5216e3e7ae700, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &4632625351383739646
 Animator:
   serializedVersion: 5
@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 4012339543241910669}
   - component: {fileID: 6977575323288517899}
   - component: {fileID: 5199375432550280582}
+  - component: {fileID: 5321412469178822149}
   m_Layer: 7
   m_Name: 'Ore '
   m_TagString: Resource
@@ -180,8 +181,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1488792921
-  m_SortingLayer: 6
+  m_SortingLayerID: -1304495677
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: -898905470, guid: 6a147fd5cf8a9a748a0d6c7b0a766e79, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -193,7 +194,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!61 &6977575323288517899
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -260,6 +261,31 @@ MonoBehaviour:
   spreadForce: 2
   healthBar: {fileID: 5766223718833783596}
   destructionParticles: {fileID: 0}
+  spawner: {fileID: 0}
+  resourceData:
+    prefab: {fileID: 0}
+    maxAmount: 25
+    respawnTime: 10
+    checkRadius: 0.4
+    checkLayer:
+      serializedVersion: 2
+      m_Bits: 0
+    currentAmount: 0
+--- !u!114 &5321412469178822149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6633965319346713775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad4e5e27a23000409c7b647a11ab9ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isDynamic: 0
+  offset: 0
+  sortingBase: 5000
 --- !u!1001 &7207196917277557783
 PrefabInstance:
   m_ObjectHideFlags: 0
