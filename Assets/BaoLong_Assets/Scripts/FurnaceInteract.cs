@@ -14,7 +14,15 @@ public class FurnaceInteract : MonoBehaviour
     {
         if (playerNear && Input.GetKeyDown(KeyCode.E))
         {
-            animator.SetBool("IsWorking", true);
+            if (FurnaceCraftPanel.Instance == null) return;
+
+            if (FurnaceCraftPanel.Instance.IsPanelActive())
+                FurnaceCraftPanel.Instance.HidePanel();
+            else
+                FurnaceCraftPanel.Instance.ShowPanel();
+
+            if (animator != null)
+                animator.SetBool("IsWorking", true);
         }
     }
 
@@ -31,6 +39,8 @@ public class FurnaceInteract : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerNear = false;
+            if (FurnaceCraftPanel.Instance != null)
+                FurnaceCraftPanel.Instance.HidePanel();
         }
     }
 }

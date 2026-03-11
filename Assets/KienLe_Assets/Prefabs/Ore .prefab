@@ -71,8 +71,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 1811212065, guid: 4b51345ffbd8b8e4fbe5216e3e7ae700, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &4632625351383739646
 Animator:
   serializedVersion: 5
@@ -181,8 +181,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1488792921
-  m_SortingLayer: 5
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -898905470, guid: 6a147fd5cf8a9a748a0d6c7b0a766e79, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -194,7 +194,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!61 &6977575323288517899
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -261,6 +261,16 @@ MonoBehaviour:
   spreadForce: 2
   healthBar: {fileID: 5766223718833783596}
   destructionParticles: {fileID: 0}
+  spawner: {fileID: 0}
+  resourceData:
+    prefab: {fileID: 0}
+    maxAmount: 25
+    respawnTime: 10
+    checkRadius: 0.4
+    checkLayer:
+      serializedVersion: 2
+      m_Bits: 0
+    currentAmount: 0
 --- !u!208 &6488310861024796268
 NavMeshObstacle:
   m_ObjectHideFlags: 0

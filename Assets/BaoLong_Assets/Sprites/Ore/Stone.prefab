@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7284554739883058366}
   - component: {fileID: 1177477046038013141}
   - component: {fileID: 6843135806738847606}
+  - component: {fileID: 4940045478189550259}
   m_Layer: 10
   m_Name: Stone
   m_TagString: Resource
@@ -74,8 +75,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1488792921
-  m_SortingLayer: 5
+  m_SortingLayerID: -1304495677
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 242499452, guid: 99f6138c8d5b29a4ba5feaf39ed1ea40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -87,7 +88,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!61 &1177477046038013141
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -164,6 +165,21 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 0
     currentAmount: 0
+--- !u!114 &4940045478189550259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2726813592512711190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad4e5e27a23000409c7b647a11ab9ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isDynamic: 0
+  offset: 0
+  sortingBase: 5000
 --- !u!1 &6339744141184937618
 GameObject:
   m_ObjectHideFlags: 0
@@ -235,8 +251,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 1811212065, guid: 4b51345ffbd8b8e4fbe5216e3e7ae700, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -248,7 +264,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &4453428699636311604
 Animator:
   serializedVersion: 5

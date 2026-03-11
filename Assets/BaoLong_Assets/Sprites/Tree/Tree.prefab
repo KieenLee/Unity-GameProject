@@ -71,8 +71,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -137482913
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 1811212065, guid: 4b51345ffbd8b8e4fbe5216e3e7ae700, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &5634545112354687127
 Animator:
   serializedVersion: 5
@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 2504654604964873012}
   - component: {fileID: 4702488085734460138}
   - component: {fileID: 6383123380827550505}
+  - component: {fileID: 7400373175666201384}
   m_Layer: 8
   m_Name: Tree
   m_TagString: Tree
@@ -180,8 +181,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -2128059465
-  m_SortingLayer: 4
+  m_SortingLayerID: -1304495677
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: -2013549349, guid: 2cd1443c7ebfddb40a67a4bc9da971a3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -193,7 +194,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!61 &4702488085734460138
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -270,6 +271,21 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 0
     currentAmount: 0
+--- !u!114 &7400373175666201384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387351529776089785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad4e5e27a23000409c7b647a11ab9ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isDynamic: 0
+  offset: 0
+  sortingBase: 5000
 --- !u!1001 &4839399058339421234
 PrefabInstance:
   m_ObjectHideFlags: 0

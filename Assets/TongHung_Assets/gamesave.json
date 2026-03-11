@@ -1,8 +1,8 @@
 {
     "enemies": [],
     "guardian": {
-        "currentHealth": 3000,
-        "maxHealth": 3000
+        "currentHealth": 0,
+        "maxHealth": 0
     },
     "treasures": []
 }
