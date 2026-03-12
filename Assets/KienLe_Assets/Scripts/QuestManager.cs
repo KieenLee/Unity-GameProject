@@ -30,6 +30,9 @@ public class QuestManager : MonoBehaviour
     public delegate void OnQuestUpdated();
     public event OnQuestUpdated onQuestUpdated;
 
+    public delegate void OnQuestCompleted(Quest quest);
+    public event OnQuestCompleted onQuestCompleted;
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -98,8 +101,14 @@ public class QuestManager : MonoBehaviour
             if (quest.status != QuestStatus.Active) continue;
             if (quest.type == QuestType.Collect && quest.targetId == resourceName)
             {
+                int oldAmount = quest.currentAmount;
                 quest.currentAmount = Mathf.Min(totalAmount, quest.targetAmount);
-                changed = true;
+                if (oldAmount != quest.currentAmount) changed = true;
+
+                if (quest.IsComplete && oldAmount < quest.targetAmount)
+                {
+                    onQuestCompleted?.Invoke(quest);
+                }
             }
         }
         if (changed) onQuestUpdated?.Invoke();
@@ -116,8 +125,14 @@ public class QuestManager : MonoBehaviour
             {
                 if (quest.currentAmount < quest.targetAmount)
                 {
+                    int oldAmount = quest.currentAmount;
                     quest.currentAmount++;
                     changed = true;
+
+                    if (quest.IsComplete && oldAmount < quest.targetAmount)
+                    {
+                        onQuestCompleted?.Invoke(quest);
+                    }
                 }
             }
         }
