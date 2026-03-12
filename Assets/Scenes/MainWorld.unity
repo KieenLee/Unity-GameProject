@@ -38832,7 +38832,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de7d3bb3d998ac44c853dcaa44f12587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionRange: 3
+  interactionRange: 1
   targetLayers:
     serializedVersion: 2
     m_Bits: 1921
@@ -38840,6 +38840,7 @@ MonoBehaviour:
   playerTransform: {fileID: 1792443076}
   miningDamagePerClick: 20
   miningStaminaCostPerClick: 1
+  autoMineInterval: 1
   attackRadius: 1
   attackOffset: 0.5
   attackStaminaCost: 2
@@ -38905,6 +38906,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 5
   sprintSpeed: 10
+  isAutoMoving: 0
 --- !u!50 &1792443072
 Rigidbody2D:
   serializedVersion: 4
