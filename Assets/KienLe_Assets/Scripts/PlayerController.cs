@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.AI;
 using System;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -11,6 +12,7 @@ public class PlayerController : MonoBehaviour
     Vector2 moveInput;
     Animator animator;
     PlayerStats stats;
+    NavMeshAgent agent;
 
     private const string PLAYER_POS_X_KEY = "PlayerPosX";
     private const string PLAYER_POS_Y_KEY = "PlayerPosY";
@@ -27,6 +29,15 @@ public class PlayerController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         stats = GetComponent<PlayerStats>();
         animator = GetComponent<Animator>();
+        agent = GetComponent<NavMeshAgent>();
+
+        if (agent != null)
+        {
+            // Thiết lập riêng cho môi trường 2D kết hợp Rigidbody2D
+            agent.updateRotation = false;
+            agent.updateUpAxis = false;
+            agent.updatePosition = false; 
+        }
     }
 
     void Start()
@@ -48,7 +59,16 @@ public class PlayerController : MonoBehaviour
         // Xoay mặt nhân vật sang trái/phải dựa vào hướng di chuyển
         if (isAutoMoving)
         {
-            sr.flipX = targetPosition.x < transform.position.x;
+            float directionX = transform.position.x;
+            if (agent != null && agent.isOnNavMesh && agent.hasPath)
+            {
+                directionX = agent.steeringTarget.x;
+            }
+            else
+            {
+                directionX = targetPosition.x;
+            }
+            sr.flipX = directionX < transform.position.x;
         }
         else
         {
@@ -66,17 +86,33 @@ public class PlayerController : MonoBehaviour
     {
         targetPosition = destination;
         isAutoMoving = true;
+        
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = false;
+            agent.SetDestination(targetPosition);
+        }
     }
 
     public void CancelAutoMove()
     {
         isAutoMoving = false;
-        // Do not force rb.velocity = 0 here to keep movement fluid, Move() handles it
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+        }
     }
 
     void Move()
     {
         if (stats == null) return;
+
+        // Đồng bộ vị trí liên tục giữa physics body và thuật toán AI dò đường
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.nextPosition = transform.position;
+        }
 
         float currentSpeed = moveSpeed;
         Vector2 velocity = Vector2.zero;
@@ -86,19 +122,30 @@ public class PlayerController : MonoBehaviour
         if (isAutoMoving)
         {
             Vector2 currentPos = transform.position;
-            if (Vector2.Distance(currentPos, targetPosition) > 0.1f) // Vẫn chưa đến đích
+            // Kiểm tra đến đích (tạm lấy theo distance thẳng để dễ trigger event)
+            if (Vector2.Distance(currentPos, targetPosition) > 0.1f) 
             {
-                Vector2 dir = (targetPosition - currentPos).normalized;
-                velocity = dir * currentSpeed;
+                if (agent != null && agent.isOnNavMesh && agent.hasPath)
+                {
+                    // Lấy hướng bám theo NavMesh tránh vật cản
+                    velocity = agent.desiredVelocity.normalized * currentSpeed;
+                }
+                else
+                {
+                    // Fallback: đi đường thẳng nếu không có Agent
+                    Vector2 dir = (targetPosition - currentPos).normalized;
+                    velocity = dir * currentSpeed;
+                }
+
                 isMoving = true;
                 stats.SpendStamina(stats.walkStaminaDrain * Time.deltaTime);
             }
             else
             {
                 // Đã đến vị trí click đích tuyệt đối
-                isAutoMoving = false;
+                CancelAutoMove();
                 velocity = Vector2.zero;
-                onReachedDestination?.Invoke(); // Gọi sự kiện thông báo đã đến nơi
+                onReachedDestination?.Invoke(); 
                 stats.SpendStamina(stats.idleStaminaDrain * Time.deltaTime);
             }
         }

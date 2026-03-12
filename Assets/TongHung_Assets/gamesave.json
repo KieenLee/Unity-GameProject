@@ -12,7 +12,11 @@
         },
         {
             "itemName": "Coal",
-            "amount": 3
+            "amount": 14
+        },
+        {
+            "itemName": "Stone",
+            "amount": 1
         }
     ],
     "buildings": []
