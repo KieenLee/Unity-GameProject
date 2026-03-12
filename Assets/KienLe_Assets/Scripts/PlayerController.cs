@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
     private const string PLAYER_POS_Y_KEY = "PlayerPosY";
     private const string GAME_SAVED_KEY = "GameSaved";
 
-    // --- Biến cho Auto Move (chuột phải) ---
+    // --- Biến cho Auto Move (Quản lý bởi PlayerInteraction) ---
     [HideInInspector] public bool isAutoMoving;
     private Vector2 targetPosition;
     public Action onReachedDestination;
@@ -42,24 +42,36 @@ public class PlayerController : MonoBehaviour
         // Hủy việc tự động chạy nếu người chơi tự bấm WASD
         if (moveInput.magnitude > 0)
         {
-            isAutoMoving = false;
+            CancelAutoMove();
         }
 
-        // 2. Click Chuột phải để tự động di chuyển
-        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        if (Input.GetMouseButtonDown(1))
+        // Xoay mặt nhân vật sang trái/phải dựa vào hướng di chuyển
+        if (isAutoMoving)
         {
-            targetPosition = mouseWorldPos;
-            isAutoMoving = true;
+            sr.flipX = targetPosition.x < transform.position.x;
         }
-
-        // Xoay mặt nhân vật sang trái/phải dựa vào vị trí chuột
-        sr.flipX = mouseWorldPos.x < transform.position.x;
+        else
+        {
+            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            sr.flipX = mouseWorldPos.x < transform.position.x;
+        }
     }
 
     private void FixedUpdate()
     {
         Move();
+    }
+
+    public void MoveToDestination(Vector2 destination)
+    {
+        targetPosition = destination;
+        isAutoMoving = true;
+    }
+
+    public void CancelAutoMove()
+    {
+        isAutoMoving = false;
+        // Do not force rb.velocity = 0 here to keep movement fluid, Move() handles it
     }
 
     void Move()
@@ -70,7 +82,7 @@ public class PlayerController : MonoBehaviour
         Vector2 velocity = Vector2.zero;
         bool isMoving = false;
 
-        // Xử lý di chuyển đến điểm Click chuột phải
+        // Xử lý di chuyển tự động (AutoMove)
         if (isAutoMoving)
         {
             Vector2 currentPos = transform.position;
@@ -83,7 +95,7 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                // Đã đến vị trí click chuột
+                // Đã đến vị trí click đích tuyệt đối
                 isAutoMoving = false;
                 velocity = Vector2.zero;
                 onReachedDestination?.Invoke(); // Gọi sự kiện thông báo đã đến nơi
